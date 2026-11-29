@@ -137,52 +137,56 @@
   .chip.sage{color:#4E6E56;background:#F0F6EF;border-color:#DCE9DA}
   .chip.sage .led{background:#6FB37E}
 
-  /* ── 오피스 맵 ─────────────────────── */
+  /* ── 오피스 평면도 ─────────────────── */
   .office-wrap{margin-top:11px}
-  .office{
-    border-radius:24px;padding:9px;
-    background:linear-gradient(180deg,#FFFCF6 0%,#FBF2E2 100%);
-    border:1px solid #F0E2CC;
-    box-shadow:var(--shadow);
+  .plan{
+    position:relative;border-radius:22px;overflow:hidden;background:#FCF6E7;
+    box-shadow:0 10px 24px rgba(122,78,36,.14), 0 0 0 1px #E7D3B2;
   }
-  .office-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  .room{
-    position:relative;display:block;width:100%;padding:0;margin:0;text-align:left;
-    border:1px solid #EFE1CB;border-radius:17px;background:#FCF5E8;
-    overflow:hidden;cursor:pointer;color:inherit;
-    box-shadow:0 2px 0 rgba(122,78,36,.04);
-    transition:transform .14s ease, box-shadow .2s ease;
+  .plan svg{display:block;width:100%;height:auto}
+  .hot{
+    position:absolute;padding:0;margin:0;border:0;background:transparent;
+    border-radius:11px;cursor:pointer;color:inherit;
+    -webkit-tap-highlight-color:transparent;
+    transition:background .16s ease;
   }
-  .room:active{transform:scale(.975);box-shadow:0 1px 0 rgba(122,78,36,.05)}
-  .room.wide{grid-column:1 / -1}
-  .room .scene{line-height:0;background:#FBF4E6}
-  .room .scene svg{display:block;width:100%;height:auto}
-  .room-pill{
-    position:absolute;top:8px;left:8px;z-index:2;
-    display:inline-flex;align-items:center;gap:3px;
-    background:rgba(255,255,255,.94);border:1px solid #EFE2CE;border-radius:999px;
-    padding:3px 8px;font-size:10px;font-weight:800;color:#6E4A25;letter-spacing:-.2px;
-    box-shadow:0 2px 6px rgba(122,78,36,.09);
-    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  .hot:active{background:rgba(255,240,212,.42)}
+  .hot:focus-visible{outline:2px solid #B58755;outline-offset:1px}
+  .hot .zp{
+    position:absolute;left:6px;top:5px;
+    display:inline-flex;align-items:center;gap:2px;
+    background:rgba(255,255,255,.94);border:1px solid #EBDCC3;border-radius:999px;
+    padding:1.4px 5px;white-space:nowrap;pointer-events:none;
+    font-size:clamp(6.8px,2.05vw,8.2px);font-weight:800;color:#6E4A25;letter-spacing:-.25px;
+    box-shadow:0 1px 4px rgba(122,78,36,.10);
   }
-  .room-tag{
-    position:absolute;top:8px;right:8px;z-index:2;
-    font-size:9px;font-weight:800;padding:3px 7px;border-radius:999px;letter-spacing:-.1px;
-    border:1px solid transparent;
+  .hot .badge{
+    position:absolute;right:5px;top:4px;
+    padding:1.4px 5px;border-radius:999px;border:1px solid transparent;
+    font-size:clamp(6.2px,1.85vw,7.4px);font-weight:800;letter-spacing:-.15px;
+    white-space:nowrap;pointer-events:none;
   }
   .t-busy{background:#FBE7E1;color:#BC6149;border-color:#F3D5CC}
   .t-ok{background:#EDF4EC;color:#4F7557;border-color:#DCEBDA}
   .t-easy{background:#F4F0E6;color:#8B7A60;border-color:#EBE3D3}
   .t-boss{background:#FCF1D6;color:#A2761F;border-color:#F3E1B8}
-  .room-meta{padding:7px 10px 9px;display:flex;flex-direction:column;gap:2px;background:#FFFCF6}
-  .room-person{
-    display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#4A382A;letter-spacing:-.3px;
+  .hot .who{
+    position:absolute;left:0;right:0;bottom:4px;text-align:center;pointer-events:none;
+    line-height:1.28;
   }
-  .room-person .led{width:6px;height:6px;flex:0 0 6px}
-  .room-desc{font-size:10px;line-height:1.4;color:#9A8874;letter-spacing:-.2px;font-weight:600}
+  .hot .who.left{left:7px;right:auto;text-align:left}
+  .hot .who b{
+    display:block;font-size:clamp(7.6px,2.35vw,9.4px);font-weight:800;color:#453425;letter-spacing:-.35px;
+    white-space:nowrap;
+  }
+  .hot .who i{
+    display:block;font-style:normal;font-weight:700;color:#A08C74;letter-spacing:-.25px;
+    font-size:clamp(6.2px,1.85vw,7.4px);white-space:nowrap;
+  }
+  .hot .who b .led{width:5px;height:5px;flex:0 0 5px;margin-right:2.5px;vertical-align:.5px;box-shadow:0 0 0 2px rgba(95,191,123,.16)}
   .office-foot{
     display:flex;align-items:center;justify-content:space-between;gap:6px;
-    padding:9px 6px 3px;color:#A7957E;font-size:9.5px;font-weight:700;letter-spacing:-.1px;
+    padding:9px 4px 2px;color:#A7957E;font-size:9.5px;font-weight:700;letter-spacing:-.1px;
   }
 
   /* ── 섹션 헤더 ─────────────────────── */
@@ -403,8 +407,6 @@
     *{animation:none !important;transition:none !important}
   }
   @media (max-width:360px){
-    .room-pill{font-size:9px;padding:2px 6px;gap:2px}
-    .room-tag{font-size:8px;padding:2px 6px}
     .app{padding-left:10px;padding-right:10px}
     .brand h1{font-size:17px}
     .status{font-size:9.5px;padding:6px 8px}
@@ -413,9 +415,6 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute;left:-9999px" aria-hidden="true" focusable="false">
-  <defs><clipPath id="deskclip" clipPathUnits="userSpaceOnUse"><rect x="-10" y="-24" width="220" height="112"/></clipPath></defs>
-</svg>
 <div class="app">
 
   <header class="top">
@@ -441,22 +440,21 @@
 
     <div class="hero">
       <span class="tagline">👑 수니 비서실 본부</span>
-      <h2>대장님, 콩떡 비서가 대기 중이에요</h2>
-      <p>방을 눌러 현황을 확인해 보세요 — 방마다 담당이 일하고 있어요.</p>
+      <h2>대장님, 4개 책상이 일하고 있어요</h2>
+      <p>책상·방을 누르면 담당 현황이 열려요 🌿</p>
       <div class="chips">
-        <span class="chip"><span class="led"></span>3개 부서 가동</span>
-        <span class="chip sage"><span class="led"></span>자동 저장 ON</span>
+        <span class="chip"><span class="led"></span>🟢 4개 책상 가동</span>
+        <span class="chip sage"><span class="led"></span>👑 수니님 전용</span>
+        <span class="chip sage"><span class="led"></span>💾 자동 저장 ON</span>
         <span class="chip" id="todayChip">🕒 오늘</span>
       </div>
     </div>
 
     <div class="office-wrap">
-      <div class="office">
-        <div class="office-grid" id="officeGrid"></div>
-        <div class="office-foot">
-          <span>🌿 미니 오피스 · 방을 누르면 열려요</span>
-          <span id="clockChip">--:--</span>
-        </div>
+      <div class="plan" id="planBox"></div>
+      <div class="office-foot">
+        <span>🌿 방·책상·화분을 누르면 열려요</span>
+        <span id="clockChip">--:--</span>
       </div>
     </div>
 
@@ -589,199 +587,321 @@
    수니 비서실 — 단일 파일 웹앱 (외부 리소스 0)
    ════════════════════════════════════════════ */
 
-/* ── SVG 부품 ─────────────────────────────── */
-var gridPat = function(id){
-  return '<pattern id="g' + id + '" width="13" height="13" patternUnits="userSpaceOnUse">' +
-         '<path d="M13 0H0V13" fill="none" stroke="#EDDFC8" stroke-width="1"/></pattern>';
-};
+/* ── 평면도 아트 부품 ───────────────────── */
+var WOOD = '#C08D57', WOOD_HI = '#DCAC76', WOOD_DK = '#AC7845';
 
-var PLANT = '<g transform="translate(26,86)">' +
-  '<path d="M0 0 q-9 -13 0 -21 q4 9 3 21" fill="#A8C6A4"/>' +
-  '<path d="M2 0 q9 -15 19 -13 q-5 11 -17 15" fill="#BCD6B6"/>' +
-  '<path d="M-7 -1 h16 l-3 8 h-10 z" fill="#C08D57"/>' +
-  '</g>';
-
-var PLANT2 = '<g transform="translate(172,90) scale(.8)">' +
-  '<path d="M0 0 q-8 -12 0 -19 q4 8 3 19" fill="#B7D3B1"/>' +
-  '<path d="M2 0 q8 -13 17 -11 q-4 10 -15 13" fill="#A8C6A4"/>' +
-  '<path d="M-6 -1 h14 l-3 7 h-8 z" fill="#C08D57"/>' +
-  '</g>';
-
-var DESK = '<rect x="50" y="87" width="100" height="9" rx="4.5" fill="#C08D57"/>' +
-  '<rect x="50" y="87" width="100" height="3.2" rx="1.6" fill="#DCAC76"/>' +
-  '<rect x="62" y="96" width="5" height="13" rx="2.5" fill="#AD7C4A"/>' +
-  '<rect x="133" y="96" width="5" height="13" rx="2.5" fill="#AD7C4A"/>';
-
-var deskLamp = '<g transform="translate(38,66)">' +
-  '<path d="M6 21 v-9" stroke="#9C7A55" stroke-width="2.4" stroke-linecap="round"/>' +
-  '<path d="M-2 21 h16" stroke="#9C7A55" stroke-width="2.4" stroke-linecap="round"/>' +
-  '<path d="M-3 12 h18 l-4 -8 h-10 z" fill="#F0C063" stroke="#DDA83F" stroke-width="1.2" stroke-linejoin="round"/>' +
-  '</g>';
-
-var MUG = '<g transform="translate(134,78)">' +
-  '<rect x="0" y="0" width="13" height="10" rx="3" fill="#F6E9D4" stroke="#D9BE97" stroke-width="1.2"/>' +
-  '<path d="M13 2.4 q4.6 0 4.6 3.1 q0 3.1 -4.6 3.1" fill="none" stroke="#D9BE97" stroke-width="1.3"/>' +
-  '<path d="M4 -3 q2 -3.6 0 -6.4 M8.6 -3 q2 -3.6 0 -6.4" stroke="#DCC9AC" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".85"/>' +
-  '</g>';
-
-function MONITOR(screen){
-  return '<rect x="68" y="28" width="64" height="44" rx="7" fill="#FEFCF7" stroke="#5B4632" stroke-width="3"/>' +
-    '<rect x="74" y="34" width="52" height="32" rx="4" fill="#E4EFF1"/>' +
-    screen +
-    '<rect x="95" y="72" width="10" height="10" rx="2.5" fill="#5B4632"/>';
+function plantSVG(x, y, s){
+  s = s || 1;
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+    '<path d="M0 1 q-12 -14 -3 -26 q6 11 4 26" fill="#AFCBA8"/>' +
+    '<path d="M1 1 q11 -18 23 -14 q-6 13 -21 17" fill="#C3DABD"/>' +
+    '<path d="M-1 1 q-3 -12 -13 -15 q-1 11 9 18" fill="#9CBB96"/>' +
+    '<path d="M-9 0 h18 l-3 12 h-12 z" fill="' + WOOD + '"/>' +
+    '<rect x="-10.5" y="-2.2" width="21" height="3.6" rx="1.8" fill="#D5A470"/>' +
+    '</g>';
 }
 
-/* ── 캐릭터 ───────────────────────────────── */
-var CHIEF = '<g clip-path="url(#deskclip)">' +
-  '<circle cx="85" cy="51" r="7.4" fill="#C08D57"/><circle cx="115" cy="51" r="7.4" fill="#C08D57"/>' +
-  '<circle cx="85" cy="51" r="3.5" fill="#F1DAB9"/><circle cx="115" cy="51" r="3.5" fill="#F1DAB9"/>' +
-  '<ellipse cx="100" cy="66" rx="19" ry="17" fill="#D3A46F"/>' +
-  '<ellipse cx="100" cy="72" rx="9.6" ry="6.8" fill="#F7E9D0"/>' +
-  '<ellipse cx="100" cy="68.6" rx="2.4" ry="1.9" fill="#7A4E24"/>' +
-  '<path d="M100 70.6 v2.6 q-2.6 1.4 -4.4 .4 M100 73.2 q2.6 1.4 4.4 .4" fill="none" stroke="#7A4E24" stroke-width="1.4" stroke-linecap="round"/>' +
-  '<circle cx="90" cy="63" r="2.1" fill="#453329"/><circle cx="110" cy="63" r="2.1" fill="#453329"/>' +
-  '<circle cx="84" cy="71" r="3.4" fill="#E8A98E" opacity=".5"/><circle cx="116" cy="71" r="3.4" fill="#E8A98E" opacity=".5"/>' +
-  '<ellipse cx="100" cy="91" rx="16" ry="12" fill="#D3A46F"/>' +
-  '<path d="M84.5 46 l3 -9.5 5.2 5.6 7.3 -7.4 7.3 7.4 5.2 -5.6 3 9.5 z" fill="#F2C86E" stroke="#DDA83F" stroke-width="1.2" stroke-linejoin="round"/>' +
-  '<circle cx="100" cy="38.6" r="1.7" fill="#FFF6DC"/>' +
-  '</g>';
-
-var BEAN = '<g class="bob" clip-path="url(#deskclip)">' +
-  '<ellipse cx="100" cy="77" rx="23" ry="20" fill="#F7E9D2" stroke="#E4CBA4" stroke-width="2"/>' +
-  '<path d="M99 58 q-1 -7 6 -11" fill="none" stroke="#A8C6A4" stroke-width="2" stroke-linecap="round"/>' +
-  '<path d="M105 47 q7 -5 11 .8 q-6 5 -11 -.8" fill="#B7D3B1"/>' +
-  '<circle cx="90" cy="68" r="2.5" fill="#4A3B2C"/><circle cx="110" cy="68" r="2.5" fill="#4A3B2C"/>' +
-  '<circle cx="85" cy="74" r="3.6" fill="#EBAE90" opacity=".45"/><circle cx="115" cy="74" r="3.6" fill="#EBAE90" opacity=".45"/>' +
-  '<text x="100" y="87" text-anchor="middle" font-size="16" font-weight="700" fill="#7A4E24" font-family="-apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif">ㅋ</text>' +
-  '</g>';
-
-var BLOGKEEPER = '<g clip-path="url(#deskclip)">' +
-  '<ellipse cx="100" cy="77" rx="22" ry="20" fill="#C6DABF" stroke="#A9C3A2" stroke-width="2"/>' +
-  '<circle cx="88" cy="66" r="6.6" fill="#FBFDF9" fill-opacity=".55" stroke="#5B4632" stroke-width="1.9"/>' +
-  '<circle cx="112" cy="66" r="6.6" fill="#FBFDF9" fill-opacity=".55" stroke="#5B4632" stroke-width="1.9"/>' +
-  '<path d="M94.6 66 h10.8" stroke="#5B4632" stroke-width="1.7"/>' +
-  '<circle cx="88" cy="66" r="2.1" fill="#3F3529"/><circle cx="112" cy="66" r="2.1" fill="#3F3529"/>' +
-  '<path d="M96 78 q4 3.6 8 0" fill="none" stroke="#5C6B54" stroke-width="1.7" stroke-linecap="round"/>' +
-  '<circle cx="83" cy="76" r="3.2" fill="#EBAE90" opacity=".4"/><circle cx="117" cy="76" r="3.2" fill="#EBAE90" opacity=".4"/>' +
-  '<g transform="translate(54,75) rotate(7)"><rect width="23" height="15" rx="3" fill="#FFF9EC" stroke="#C9AE86" stroke-width="1.4"/><path d="M11.5 0 v15" stroke="#C9AE86" stroke-width="1.2"/><path d="M4 5 h4 M4 9 h4 M15 5 h4 M15 9 h4" stroke="#DCC9AC" stroke-width="1.2" stroke-linecap="round"/></g>' +
-  '</g>';
-
-var STOREKEEPER = '<g clip-path="url(#deskclip)">' +
-  '<ellipse cx="100" cy="77" rx="22" ry="20" fill="#F9D5B6" stroke="#EFBB93" stroke-width="2"/>' +
-  '<path d="M100 57 q-1 -6 5 -9" fill="none" stroke="#EFBB93" stroke-width="2" stroke-linecap="round"/>' +
-  '<circle cx="92" cy="71" r="2.4" fill="#4A3B2C"/><circle cx="108" cy="71" r="2.4" fill="#4A3B2C"/>' +
-  '<path d="M96 77.5 q4 3.4 8 0" fill="none" stroke="#96603A" stroke-width="1.7" stroke-linecap="round"/>' +
-  '<circle cx="86" cy="78" r="3.4" fill="#EBAE90" opacity=".45"/><circle cx="114" cy="78" r="3.4" fill="#EBAE90" opacity=".45"/>' +
-  '</g>';
-
-/* ── 장면(방) ─────────────────────────────── */
-function sceneSVG(kind){
-  var id = 'p' + kind;
-  var head = '<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">' +
-    '<defs>' + gridPat(id) + '</defs>' +
-    '<rect width="200" height="120" rx="14" fill="#FBF4E6"/>' +
-    '<rect width="200" height="120" rx="14" fill="url(#g' + id + ')"/>';
-  var tail = '</svg>';
-  var body = '';
-
-  if(kind === 'chief'){
-    body = '<g transform="translate(0,-2)">' +
-      '<rect x="0" y="0" width="200" height="14" fill="#F6EAD6" opacity=".75"/>' +
-      deskLamp + PLANT +
-      MONITOR('') +
-      CHIEF + DESK + MUG + PLANT2 +
-      '</g>';
-  }
-  else if(kind === 'youtube'){
-    body = deskLamp + PLANT +
-      MONITOR('<path d="M86 37 l11 6.6 -11 6.6 z" fill="#E06B5A"/>' +
-              '<rect x="76" y="58" width="20" height="2.4" rx="1.2" fill="#CBD9DC"/>') +
-      BEAN + DESK + MUG + PLANT2 +
-      '<g transform="translate(148,32)">' +
-      '<rect x="0" y="0" width="40" height="15" rx="7.5" fill="#FDE7E0" stroke="#F2CFC6" stroke-width="1"/>' +
-      '<text x="20" y="10.5" text-anchor="middle" font-size="7" font-weight="800" fill="#BC6149">업로드 중</text>' +
-      '</g>';
-  }
-  else if(kind === 'blog'){
-    body = PLANT +
-      MONITOR('<rect x="79" y="43" width="26" height="3.4" rx="1.7" fill="#B7CDB0"/>' +
-              '<rect x="79" y="50" width="40" height="2.6" rx="1.3" fill="#D3DFD0"/>' +
-              '<rect x="79" y="55.5" width="34" height="2.6" rx="1.3" fill="#D3DFD0"/>' +
-              '<rect x="79" y="61" width="38" height="2.6" rx="1.3" fill="#E2EADF"/>') +
-      BLOGKEEPER + DESK + MUG;
-  }
-  else if(kind === 'store'){
-    body = PLANT +
-      MONITOR('<rect x="80" y="40" width="15" height="10" rx="2" fill="#F3E1C6" stroke="#E2CBA6"/>' +
-              '<rect x="99" y="40" width="15" height="10" rx="2" fill="#F3E1C6" stroke="#E2CBA6"/>' +
-              '<rect x="80" y="53" width="34" height="2.6" rx="1.3" fill="#DCC9AC"/>') +
-      STOREKEEPER + DESK + MUG +
-      '<g transform="translate(56,74)"><rect width="23" height="15" rx="3" fill="#FFFDF6" stroke="#DCC9AC" stroke-width="1.3"/><rect x="2.5" y="3" width="12" height="1.8" rx=".9" fill="#E3D5BF"/><rect x="2.5" y="7" width="18" height="1.8" rx=".9" fill="#EDE2D0"/><rect x="2.5" y="11" width="9" height="1.8" rx=".9" fill="#EDE2D0"/></g>' +
-      '<g transform="translate(70,69) rotate(-24)"><rect x="0" y="0" width="4.6" height="13" rx="1.2" fill="#F2C86E"/><path d="M0 13 h4.6 l-2.3 4.4 z" fill="#5B4632"/></g>';
-  }
-  else if(kind === 'lounge'){
-    body = PLANT +
-      '<g transform="translate(0,4)">' +
-      '<rect x="48" y="45" width="104" height="31" rx="13" fill="#EAC9A6"/>' +
-      '<rect x="40" y="51" width="16" height="37" rx="8" fill="#DFB98F"/>' +
-      '<rect x="144" y="51" width="16" height="37" rx="8" fill="#DFB98F"/>' +
-      '<rect x="56" y="64" width="42" height="21" rx="9" fill="#F8EBD8"/>' +
-      '<rect x="102" y="64" width="42" height="21" rx="9" fill="#F4E2CB"/>' +
-      '<rect x="44" y="84" width="112" height="9" rx="4.5" fill="#C08D57"/>' +
-      '<rect x="52" y="93" width="6" height="10" rx="3" fill="#AD7C4A"/>' +
-      '<rect x="142" y="93" width="6" height="10" rx="3" fill="#AD7C4A"/>' +
-      '<g transform="translate(74,56)">' +
-      '<ellipse cx="0" cy="0" rx="15" ry="10" fill="#F7E9D2" stroke="#E4CBA4" stroke-width="1.6"/>' +
-      '<path d="M-7 -1 q2 2.4 4 0 M1 -1 q2 2.4 4 0" fill="none" stroke="#7A4E24" stroke-width="1.5" stroke-linecap="round"/>' +
-      '<path d="M-2.5 3.4 q2.5 2 5 0" fill="none" stroke="#C9A98A" stroke-width="1.3" stroke-linecap="round"/>' +
-      '<circle cx="-9" cy="3" r="2.6" fill="#EBAE90" opacity=".55"/>' +
-      '</g>' +
-      '<text x="101" y="46" font-size="8" font-weight="800" fill="#D3B993">z z</text>' +
-      '<g transform="translate(160,0)">' +
-      '<rect x="0" y="82" width="28" height="5" rx="2.5" fill="#C08D57"/>' +
-      '<rect x="12" y="87" width="4" height="12" rx="2" fill="#AD7C4A"/>' +
-      '<g transform="translate(7,71) scale(.92)">' +
-      '<rect x="0" y="0" width="13" height="10" rx="3" fill="#F6E9D4" stroke="#D9BE97" stroke-width="1.2"/>' +
-      '<path d="M13 2.4 q4.6 0 4.6 3.1 q0 3.1 -4.6 3.1" fill="none" stroke="#D9BE97" stroke-width="1.3"/>' +
-      '<path d="M4 -3 q2 -3.6 0 -6.4 M8.6 -3 q2 -3.6 0 -6.4" stroke="#DCC9AC" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".85"/>' +
-      '</g>' +
-      '</g>' +
-      '<path d="M40 101 h120" stroke="#E8D8BE" stroke-width="2" stroke-linecap="round"/>' +
-      '</g>';
-  }
-  return head + body + tail;
+function mugSVG(x, y, s){
+  s = s || 1;
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+    '<rect x="0" y="0" width="12" height="9.5" rx="3" fill="#FBF0DC" stroke="#D9BE97" stroke-width="1.2"/>' +
+    '<path d="M12 2.2 q4.4 0 4.4 2.9 q0 2.9 -4.4 2.9" fill="none" stroke="#D9BE97" stroke-width="1.2"/>' +
+    '<path d="M3.4 -2.4 q1.6 -3 0 -5.4 M7.6 -2.4 q1.6 -3 0 -5.4" stroke="#DDCBAC" stroke-width="1" fill="none" stroke-linecap="round" opacity=".85"/>' +
+    '</g>';
 }
 
-/* ── 방 정보 ─────────────────────────────── */
+function monitorSVG(cx, top, w, h, inner){
+  var x = cx - w / 2;
+  return '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="' + h + '" rx="' + (h * 0.15) + '" fill="#FDFBF6" stroke="#5B4632" stroke-width="' + (w > 50 ? 3.2 : 2.7) + '"/>' +
+    '<rect x="' + (x + 5) + '" y="' + (top + 4) + '" width="' + (w - 10) + '" height="' + (h - 8) + '" rx="3" fill="#E7F0F2"/>' +
+    inner +
+    '<rect x="' + (cx - 4.5) + '" y="' + (top + h) + '" width="9" height="3.4" fill="#5B4632"/>';
+}
+
+function deskTop(cx, y, w){
+  var x = cx - w / 2;
+  return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="7" rx="3.5" fill="' + WOOD + '" stroke="' + WOOD_DK + '" stroke-width="1"/>' +
+    '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="2.6" rx="1.3" fill="' + WOOD_HI + '"/>' +
+    '<rect x="' + (x + 9) + '" y="' + (y + 7) + '" width="4" height="3.6" rx="1.8" fill="#AD7C4A"/>' +
+    '<rect x="' + (x + w - 13) + '" y="' + (y + 7) + '" width="4" height="3.6" rx="1.8" fill="#AD7C4A"/>';
+}
+
+function chairSVG(x, y, w, h){
+  return '<g><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="5" fill="#EBD6B3" stroke="#D3B68C" stroke-width="1.2"/>' +
+    '<rect x="' + (x + 2.4) + '" y="' + (y + 2.6) + '" width="' + (w - 4.8) + '" height="5" rx="2.5" fill="#F7EAD2"/></g>';
+}
+
+function heartSVG(x, y, s, fill){
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+    '<path d="M0 3.4 C-4.8 -0.2 -3.8 -5.8 0 -3.1 C3.8 -5.8 4.8 -0.2 0 3.4 Z" fill="' + fill + '"/></g>';
+}
+
+function faceEyes(cx, cy, dx, r, col){
+  col = col || '#4A3B2C';
+  return '<circle cx="' + (cx - dx) + '" cy="' + cy + '" r="' + r + '" fill="' + col + '"/>' +
+    '<circle cx="' + (cx + dx) + '" cy="' + cy + '" r="' + r + '" fill="' + col + '"/>';
+}
+
+function blush(cx, cy, dx, r, op){
+  op = op || .45;
+  return '<circle cx="' + (cx - dx) + '" cy="' + cy + '" r="' + r + '" fill="#EBAE90" opacity="' + op + '"/>' +
+    '<circle cx="' + (cx + dx) + '" cy="' + cy + '" r="' + r + '" fill="#EBAE90" opacity="' + op + '"/>';
+}
+
+/* ── 캐릭터 ─────────────────────────────── */
+function charBean(cx, cy){
+  return '<g>' +
+    '<path d="M' + cx + ' ' + (cy - 12) + ' q-2 -8 4 -11" fill="none" stroke="#A8C6A4" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M' + (cx + 4) + ' ' + (cy - 23) + ' q5 -6 10 -1 q-5 5 -10 1" fill="#B7D3B1"/>' +
+    '<ellipse cx="' + cx + '" cy="' + cy + '" rx="13" ry="12.5" fill="#F8EBD4" stroke="#E4CBA4" stroke-width="1.8"/>' +
+    faceEyes(cx, cy - 3.4, 4.8, 2.2) +
+    '<text x="' + cx + '" y="' + (cy + 9.4) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#7A4E24" font-family="-apple-system,\'Apple SD Gothic Neo\',sans-serif">ㅋ</text>' +
+    blush(cx, cy + 3.6, 9.4, 2.7, .45) +
+    '</g>';
+}
+
+function charRabbit(cx, cy){
+  var ear = function(sign){
+    return '<g transform="translate(' + (cx + 6 * sign) + ',' + (cy - 13) + ') rotate(' + (10 * sign) + ')">' +
+      '<ellipse cx="0" cy="-8" rx="3.9" ry="9" fill="#FDF7F2" stroke="#E9D6CB" stroke-width="1.6"/>' +
+      '<ellipse cx="0" cy="-8" rx="1.8" ry="5.6" fill="#F3C9C2"/>' +
+      '</g>';
+  };
+  return '<g>' + ear(-1) + ear(1) +
+    '<ellipse cx="' + cx + '" cy="' + cy + '" rx="13" ry="12.5" fill="#FDF7F2" stroke="#E9D6CB" stroke-width="1.8"/>' +
+    faceEyes(cx, cy - 2.6, 4.6, 2) +
+    '<path d="M' + cx + ' ' + (cy + 3) + ' l-1.9 -1.7 h3.8 z" fill="#E2A0A0"/>' +
+    '<path d="M' + cx + ' ' + (cy + 3) + ' q-2 3.4 -3.8 1.4 M' + cx + ' ' + (cy + 3) + ' q2 3.4 3.8 1.4" fill="none" stroke="#C99A9A" stroke-width="1.2" stroke-linecap="round"/>' +
+    blush(cx, cy + 2.6, 9, 2.7, .4) +
+    '</g>';
+}
+
+function charBlog(cx, cy){
+  return '<g>' +
+    '<path d="M' + (cx - 3) + ' ' + (cy - 11) + ' q4 -7 9 -3 q-3 3 -9 3" fill="#A9C3A2"/>' +
+    '<ellipse cx="' + cx + '" cy="' + cy + '" rx="13" ry="12.5" fill="#C6DABF" stroke="#A9C3A2" stroke-width="1.8"/>' +
+    '<circle cx="' + (cx - 4.9) + '" cy="' + (cy - 2) + '" r="4.4" fill="#FBFDF9" fill-opacity=".6" stroke="#5B4632" stroke-width="1.6"/>' +
+    '<circle cx="' + (cx + 4.9) + '" cy="' + (cy - 2) + '" r="4.4" fill="#FBFDF9" fill-opacity=".6" stroke="#5B4632" stroke-width="1.6"/>' +
+    '<path d="M' + (cx - 0.6) + ' ' + (cy - 2) + ' h1.2" stroke="#5B4632" stroke-width="1.4"/>' +
+    '<circle cx="' + (cx - 4.9) + '" cy="' + (cy - 2) + '" r="1.7" fill="#3F3529"/>' +
+    '<circle cx="' + (cx + 4.9) + '" cy="' + (cy - 2) + '" r="1.7" fill="#3F3529"/>' +
+    '<path d="M' + (cx - 3.4) + ' ' + (cy + 6) + ' q3.4 3 6.8 0" fill="none" stroke="#5C6B54" stroke-width="1.5" stroke-linecap="round"/>' +
+    blush(cx, cy + 3, 9.8, 2.6, .4) +
+    '</g>';
+}
+
+function charStore(cx, cy){
+  return '<g>' +
+    '<circle cx="' + (cx - 10) + '" cy="' + (cy - 9) + '" r="4" fill="#F9D5B6" stroke="#EFBB93" stroke-width="1.4"/>' +
+    '<circle cx="' + (cx + 10) + '" cy="' + (cy - 9) + '" r="4" fill="#F9D5B6" stroke="#EFBB93" stroke-width="1.4"/>' +
+    '<ellipse cx="' + cx + '" cy="' + cy + '" rx="13" ry="12.5" fill="#F9D5B6" stroke="#EFBB93" stroke-width="1.8"/>' +
+    faceEyes(cx, cy - 2, 4.6, 2.1) +
+    '<path d="M' + (cx - 3.6) + ' ' + (cy + 5) + ' q3.6 3.4 7.2 0" fill="none" stroke="#96603A" stroke-width="1.5" stroke-linecap="round"/>' +
+    blush(cx, cy + 2, 9.4, 3, .45) +
+    '</g>';
+}
+
+function chiefChar(cx){
+  return '<ellipse cx="' + cx + '" cy="100" rx="20" ry="10" fill="#D3A46F"/>' +
+    '<circle cx="' + (cx - 16) + '" cy="80" r="6.6" fill="#C08D57"/><circle cx="' + (cx - 16) + '" cy="80" r="3.1" fill="#F3DCBC"/>' +
+    '<circle cx="' + (cx + 16) + '" cy="80" r="6.6" fill="#C08D57"/><circle cx="' + (cx + 16) + '" cy="80" r="3.1" fill="#F3DCBC"/>' +
+    '<ellipse cx="' + cx + '" cy="92" rx="16" ry="15" fill="#D9AE7C" stroke="#C99A66" stroke-width="1.2"/>' +
+    '<ellipse cx="' + cx + '" cy="99.5" rx="8" ry="5.6" fill="#F9EBD3"/>' +
+    '<circle cx="' + (cx - 7) + '" cy="91" r="2.2" fill="#453329"/><circle cx="' + (cx + 7) + '" cy="91" r="2.2" fill="#453329"/>' +
+    '<ellipse cx="' + cx + '" cy="96.4" rx="2.4" ry="1.9" fill="#7A4E24"/>' +
+    '<path d="M' + cx + ' 98.4 v2.2 q-2.4 1.2 -3.8 .3 M' + cx + ' 100.6 q2.4 1.2 3.8 .3" fill="none" stroke="#7A4E24" stroke-width="1.2" stroke-linecap="round"/>' +
+    '<circle cx="' + (cx - 12.5) + '" cy="98" r="3.2" fill="#E8A98E" opacity=".5"/>' +
+    '<circle cx="' + (cx + 12.5) + '" cy="98" r="3.2" fill="#E8A98E" opacity=".5"/>' +
+    '<path d="M' + (cx - 16.5) + ' 81.5 L' + (cx - 14) + ' 71.5 L' + (cx - 8.6) + ' 77 L' + cx + ' 68.5 L' + (cx + 8.6) + ' 77 L' + (cx + 14) + ' 71.5 L' + (cx + 16.5) + ' 81.5 Z" fill="#F2C86E" stroke="#DDA83F" stroke-width="1.2" stroke-linejoin="round"/>' +
+    '<circle cx="' + cx + '" cy="74" r="1.7" fill="#FFF6DC"/>';
+}
+
+/* ── 방별 장면 ──────────────────────────── */
+function meetScene(x, y, w, h){
+  var s = '';
+  // 회의 보드
+  s += '<rect x="27" y="55" width="60" height="38" rx="5" fill="#FFFDF8" stroke="#D8C0A0" stroke-width="1.6"/>' +
+    '<rect x="31.5" y="60" width="24" height="3" rx="1.5" fill="#C9B18C"/>' +
+    '<rect x="31.5" y="67.5" width="44" height="2.4" rx="1.2" fill="#DCCBB2"/>' +
+    '<rect x="31.5" y="72.5" width="34" height="2.4" rx="1.2" fill="#DCCBB2"/>' +
+    '<rect x="31.5" y="82" width="6" height="7" rx="1.6" fill="#A8C6A4"/>' +
+    '<rect x="40.5" y="79" width="6" height="10" rx="1.6" fill="#C6DABF"/>' +
+    '<rect x="49.5" y="83.5" width="6" height="5.5" rx="1.6" fill="#EBC27A"/>';
+  // 위쪽 화분
+  s += plantSVG(33, 130, .82);
+  // 긴 회의 테이블
+  s += '<rect x="41" y="144" width="38" height="240" rx="19" fill="' + WOOD + '" stroke="' + WOOD_DK + '" stroke-width="1.3"/>' +
+    '<rect x="44.5" y="148" width="11" height="232" rx="5.5" fill="' + WOOD_HI + '" opacity=".55"/>' +
+    '<rect x="49.5" y="246" width="21" height="26" rx="3" fill="#FFFDF7" stroke="#DCC9AC" stroke-width="1.1"/>' +
+    '<rect x="52.5" y="251" width="15" height="2" rx="1" fill="#E0D2BA"/>' +
+    '<rect x="52.5" y="255.5" width="15" height="2" rx="1" fill="#E0D2BA"/>' +
+    '<rect x="52.5" y="260" width="10" height="2" rx="1" fill="#E0D2BA"/>' +
+    '<rect x="49.5" y="296" width="21" height="14" rx="2.5" fill="#FBF3E2" stroke="#DCC9AC" stroke-width="1"/>';
+  // 의자 6개
+  [162, 238, 314].forEach(function(cy){
+    s += chairSVG(25.5, cy, 13, 24) + chairSVG(81.5, cy, 13, 24);
+  });
+  // 아래쪽 화분(눌러서 회의록)
+  s += plantSVG(57, 424, 1.1);
+  return s;
+}
+
+function chiefScene(x, y, w, h){
+  var cx = x + w / 2;
+  var s = '';
+  s += plantSVG(cx - 94.5, 100, .95);
+  s += monitorSVG(cx, 37, 56, 34,
+    '<rect x="' + (cx - 17.5) + '" y="46" width="18" height="3" rx="1.5" fill="#A9C6A2"/>' +
+    '<rect x="' + (cx - 17.5) + '" y="52.5" width="13" height="2.4" rx="1.2" fill="#CFE0CB"/>' +
+    '<rect x="' + (cx - 17.5) + '" y="58" width="16" height="2.4" rx="1.2" fill="#E7EFE4"/>' +
+    '<circle cx="' + (cx + 15) + '" cy="55" r="5.2" fill="#F2CF8A" opacity=".85"/>' +
+    '<circle cx="' + (cx + 15) + '" cy="55" r="2.2" fill="#FFFDF6"/>');
+  s += chiefChar(cx);
+  s += mugSVG(cx + 42, 94.5, .95);
+  s += deskTop(cx, 104, 140);
+  s += '<rect x="' + (cx - 33) + '" y="95" width="20" height="9" rx="1.6" fill="#FFFDF7" stroke="#DCC9AC" stroke-width="1"/>' +
+    '<rect x="' + (cx - 29.5) + '" y="97.6" width="12" height="1.8" rx=".9" fill="#E3D5BF"/>' +
+    '<rect x="' + (cx - 29.5) + '" y="100.8" width="8" height="1.8" rx=".9" fill="#E3D5BF"/>';
+  s += plantSVG(cx + 97, 100, .9);
+  return s;
+}
+
+function deskScene(x, y, kind){
+  var cx = x + 59, s = '', inner = '';
+  if(kind === 'youtube'){
+    inner = '<path d="M' + (cx - 5) + ' ' + (y + 32) + ' l10 5.4 -10 5.4 z" fill="#E06B5A"/>' +
+      '<rect x="' + (cx - 12) + '" y="' + (y + 45.4) + '" width="22" height="2" rx="1" fill="#CBD9DC"/>';
+  } else if(kind === 'romance'){
+    inner = heartSVG(cx - 6.5, y + 38.5, 1, '#F0AFAC') + heartSVG(cx + 5.5, y + 36.5, .72, '#F3C2BF');
+  } else if(kind === 'blog'){
+    inner = '<rect x="' + (cx - 14) + '" y="' + (y + 32) + '" width="24" height="2.6" rx="1.3" fill="#A9C6A2"/>' +
+      '<rect x="' + (cx - 14) + '" y="' + (y + 37.2) + '" width="28" height="2.2" rx="1.1" fill="#D3DFD0"/>' +
+      '<rect x="' + (cx - 14) + '" y="' + (y + 41.8) + '" width="21" height="2.2" rx="1.1" fill="#D3DFD0"/>' +
+      '<rect x="' + (cx - 14) + '" y="' + (y + 46.4) + '" width="25" height="2.2" rx="1.1" fill="#E2EADF"/>';
+  } else {
+    inner = '<rect x="' + (cx - 15) + '" y="' + (y + 33) + '" width="12" height="9" rx="2" fill="#F6E7CE" stroke="#E2CBA6" stroke-width="1"/>' +
+      '<rect x="' + (cx - 1) + '" y="' + (y + 33) + '" width="12" height="9" rx="2" fill="#F6E7CE" stroke="#E2CBA6" stroke-width="1"/>' +
+      '<rect x="' + (cx - 15) + '" y="' + (y + 45) + '" width="26" height="2.2" rx="1.1" fill="#DCC9AC"/>';
+  }
+  s += monitorSVG(cx, y + 24, 46, 28, inner);
+  s += kind === 'youtube' ? charBean(cx, y + 66)
+     : kind === 'romance' ? charRabbit(cx, y + 66)
+     : kind === 'blog'    ? charBlog(cx, y + 66)
+     :                      charStore(cx, y + 66);
+  s += deskTop(cx, y + 79, 78);
+  if(kind === 'youtube'){
+    s += mugSVG(cx + 25, y + 69.5, .8);
+  } else if(kind === 'romance'){
+    s += '<rect x="' + (cx - 38) + '" y="' + (y + 68) + '" width="13" height="11" rx="2" fill="#FFFBF3" stroke="#DCC9AC" stroke-width="1"/>' +
+      heartSVG(cx - 31.5, y + 73.8, .42, '#EFB1AC');
+  } else if(kind === 'blog'){
+    s += '<rect x="' + (cx - 38) + '" y="' + (y + 71) + '" width="14" height="8" rx="1.5" fill="#FFFDF7" stroke="#DCC9AC" stroke-width="1"/>' +
+      '<rect x="' + (cx - 35.5) + '" y="' + (y + 73.6) + '" width="9" height="1.6" rx=".8" fill="#E0D2BA"/>' +
+      '<rect x="' + (cx - 35.5) + '" y="' + (y + 76.4) + '" width="6" height="1.6" rx=".8" fill="#E0D2BA"/>';
+  } else {
+    s += '<rect x="' + (cx - 38) + '" y="' + (y + 69) + '" width="13" height="10" rx="1.5" fill="#FFFDF7" stroke="#DCC9AC" stroke-width="1"/>' +
+      '<rect x="' + (cx - 35.5) + '" y="' + (y + 71.6) + '" width="8" height="1.6" rx=".8" fill="#E3D5BF"/>' +
+      '<g transform="translate(' + (cx - 26) + ',' + (y + 77.6) + ') rotate(-18)">' +
+      '<rect x="0" y="-1.6" width="14" height="3.2" rx="1.6" fill="#F2C86E"/>' +
+      '<path d="M14 -1.6 l3.4 1.6 -3.4 1.6 z" fill="#5B4632"/></g>';
+  }
+  return s;
+}
+
+function loungeScene(x, y, w, h){
+  var sx = x + 50, s = '';
+  s += '<ellipse cx="' + (x + 112) + '" cy="446" rx="86" ry="10" fill="#F4E6CE" opacity=".7"/>';
+  // 화분
+  s += plantSVG(x + 18, 444, .85);
+  // 소파
+  s += '<rect x="' + (sx + 8) + '" y="404" width="124" height="18" rx="8" fill="#EAC9A6"/>' +
+    '<rect x="' + sx + '" y="411" width="16" height="34" rx="7.5" fill="#E3BE97"/>' +
+    '<rect x="' + (sx + 124) + '" y="411" width="16" height="34" rx="7.5" fill="#E3BE97"/>' +
+    '<rect x="' + (sx + 14) + '" y="418" width="108" height="28" rx="6" fill="#F8EBD8"/>' +
+    '<path d="M' + (sx + 68) + ' 419 v26" stroke="#EFE0C8" stroke-width="1.6"/>' +
+    '<rect x="' + (sx + 16) + '" y="446" width="6" height="8" rx="2" fill="#AD7C4A"/>' +
+    '<rect x="' + (sx + 116) + '" y="446" width="6" height="8" rx="2" fill="#AD7C4A"/>';
+  // 소파에 누운 미니
+  s += '<ellipse cx="' + (sx + 40) + '" cy="429" rx="15" ry="10.5" fill="#F7E9D2" stroke="#E4CBA4" stroke-width="1.6"/>' +
+    '<path d="M' + (sx + 32.5) + ' 425.5 q2 2.4 4 0 M' + (sx + 39.5) + ' 425.5 q2 2.4 4 0" fill="none" stroke="#7A4E24" stroke-width="1.3" stroke-linecap="round"/>' +
+    '<circle cx="' + (sx + 29) + '" cy="430" r="2.6" fill="#EBAE90" opacity=".6"/>' +
+    '<path d="M' + (sx + 35) + ' 432.5 q4 2.6 8 0" fill="none" stroke="#C09A78" stroke-width="1.2" stroke-linecap="round"/>' +
+    '<text x="' + (sx + 52) + '" y="416" font-size="8" font-weight="800" fill="#C9A87F">z z</text>' +
+    '<rect x="' + (sx + 78) + '" y="420" width="20" height="16" rx="4" fill="#F0D6B6" stroke="#E0C39D" stroke-width="1.2" transform="rotate(-8 ' + (sx + 88) + ' ' + 428 + ')"/>';
+  // 커피 테이블
+  s += '<ellipse cx="' + (x + 212) + '" cy="440" rx="19" ry="8" fill="#DCC0A0" opacity=".5"/>' +
+    '<ellipse cx="' + (x + 212) + '" cy="434" rx="19" ry="11" fill="#F4E3C8" stroke="#D8BC93" stroke-width="1.2"/>';
+  s += mugSVG(x + 206, 424.5, .75);
+  return s;
+}
+
+/* ── 방(구획) 정보 ───────────────────────── */
 var ROOMS = [
-  { key:'chief',  wide:true,  icon:'🎯', name:'지휘실',   person:'수니 대장님', tag:'대장', tagClass:'t-boss',
-    desc:'오늘의 지휘석 · 콩떡이 대기 중' },
-  { key:'youtube', wide:true, icon:'🎬', name:'유튜브실', person:'콩떡(ㅋ)', tag:'바쁨', tagClass:'t-busy',
-    desc:'결혼의 참맛 · 인생2막로맨스' },
-  { key:'blog',   wide:false, icon:'📝', name:'블로그실', person:'요양백과 담당', tag:'보통', tagClass:'t-ok',
-    desc:'우리집 요양 백과 · 6번 글까지' },
-  { key:'store',  wide:false, icon:'🛒', name:'스마트스토어실', person:'학습지 담당', tag:'여유', tagClass:'t-easy',
-    desc:'100만 원 프로젝트 · 15장 워크북' },
-  { key:'lounge', wide:true,  icon:'☕', name:'라운지', person:'휴식 공간', tag:'충전', tagClass:'t-ok',
-    desc:'오늘의 한마디 한 잔' }
+  { key:'meet',    x:19,  y:19,  w:76,  h:442, icon:'🏛️', name:'대회의실',   fill:'#FBF1DE', op:.7 },
+  { key:'chief',   x:100, y:19,  w:241, h:118, icon:'🎯', name:'지휘실',     badge:'대장', badgeCls:'t-boss', whoCls:'left',
+    who:'<b>수니 대장님</b><i>오늘 지휘 중</i>' },
+  { key:'youtube', x:100, y:142, w:118, h:112, icon:'🎬', name:'유툽 담당',   badge:'바쁨', badgeCls:'t-busy',
+    who:'<b><span class="led"></span>콩떡(ㅋ)</b><i>결혼의 참맛</i>' },
+  { key:'romance', x:223, y:142, w:118, h:112, icon:'🌸', name:'로맨스 담당', badge:'보통', badgeCls:'t-ok',
+    who:'<b><span class="led"></span>토리</b><i>인생2막로맨스</i>' },
+  { key:'blog',    x:100, y:259, w:118, h:112, icon:'📝', name:'블로그 담당', badge:'보통', badgeCls:'t-ok',
+    who:'<b><span class="led"></span>안경이</b><i>우리집 요양 백과</i>' },
+  { key:'store',   x:223, y:259, w:118, h:112, icon:'🛒', name:'스토어 담당', badge:'여유', badgeCls:'t-easy',
+    who:'<b><span class="led"></span>복덩이</b><i>인지학습지 PDF</i>' },
+  { key:'lounge',  x:100, y:376, w:241, h:85,  icon:'☕', name:'라운지' }
 ];
 
-var grid = document.getElementById('officeGrid');
-grid.innerHTML = ROOMS.map(function(r){
-  return '<button class="room' + (r.wide ? ' wide' : '') + '" data-room="' + r.key + '" aria-label="' + r.name + ' 열기">' +
-    '<span class="room-pill">' + r.icon + ' ' + r.name + '</span>' +
-    '<span class="room-tag ' + r.tagClass + '">' + r.tag + '</span>' +
-    '<span class="scene">' + sceneSVG(r.key) + '</span>' +
-    '<span class="room-meta">' +
-      '<span class="room-person"><span class="led"></span>' + r.person + '</span>' +
-      '<span class="room-desc">' + r.desc + '</span>' +
-    '</span>' +
+function planSVG(){
+  var s = '<svg viewBox="0 0 360 480" preserveAspectRatio="xMidYMid meet" role="img" aria-label="수니 비서실 사무실 평면도">';
+  s += '<defs>' +
+    '<pattern id="pgrid" width="12.6" height="12.6" patternUnits="userSpaceOnUse">' +
+      '<path d="M12.6 0H0V12.6" fill="none" stroke="#D9C4A2" stroke-opacity=".55" stroke-width="1"/></pattern>' +
+    '<linearGradient id="pfloor" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#FDFAF0"/><stop offset="1" stop-color="#FAF1DE"/></linearGradient>' +
+    '<linearGradient id="pwall" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#F3E4C9"/><stop offset="1" stop-color="#E7D2AE"/></linearGradient>' +
+    '</defs>';
+  // 벽면 테두리 + 격자 바닥
+  s += '<rect x="0.5" y="0.5" width="359" height="479" rx="22" fill="url(#pwall)" stroke="#DCC29B" stroke-width="1"/>';
+  s += '<rect x="7.5" y="7.5" width="345" height="465" rx="16" fill="url(#pfloor)"/>';
+  s += '<rect x="7.5" y="7.5" width="345" height="465" rx="16" fill="url(#pgrid)"/>';
+  s += '<rect x="7.5" y="7.5" width="345" height="465" rx="16" fill="none" stroke="#CDB086" stroke-width="2"/>';
+  // 방 구획
+  ROOMS.forEach(function(r){
+    s += '<rect x="' + r.x + '" y="' + r.y + '" width="' + r.w + '" height="' + r.h + '" rx="11" fill="' + (r.fill || '#FFFCF4') + '" fill-opacity="' + (r.op || .7) + '" stroke="#E3CFAB" stroke-width="1.2"/>';
+  });
+  // 가구 · 캐릭터
+  s += meetScene(19, 19, 76, 442);
+  s += chiefScene(100, 19, 241, 118);
+  s += deskScene(100, 142, 'youtube');
+  s += deskScene(223, 142, 'romance');
+  s += deskScene(100, 259, 'blog');
+  s += deskScene(223, 259, 'store');
+  s += loungeScene(100, 376, 241, 85);
+  s += '</svg>';
+  return s;
+}
+
+var planBox = document.getElementById('planBox');
+function pct(v, total){ return (v / total * 100).toFixed(3) + '%'; }
+
+planBox.insertAdjacentHTML('beforeend', planSVG());
+planBox.insertAdjacentHTML('beforeend', ROOMS.map(function(r){
+  return '<button class="hot" data-room="' + r.key + '" aria-label="' + r.name + ' 열기" style="' +
+    'left:' + pct(r.x, 360) + ';top:' + pct(r.y, 480) + ';width:' + pct(r.w, 360) + ';height:' + pct(r.h, 480) + '">' +
+    '<span class="zp">' + r.icon + ' ' + r.name + '</span>' +
+    (r.badge ? '<span class="badge ' + r.badgeCls + '">' + r.badge + '</span>' : '') +
+    (r.who ? '<span class="who' + (r.whoCls ? ' ' + r.whoCls : '') + '">' + r.who + '</span>' : '') +
   '</button>';
-}).join('');
+}).join(''));
+// 대회의실 화분 (눌러도 회의록)
+planBox.insertAdjacentHTML('beforeend',
+  '<button class="hot" data-room="meet" data-plant="1" aria-label="화분 · 오늘의 회의록 열기" style="' +
+  'left:' + pct(39, 360) + ';top:' + pct(391, 480) + ';width:' + pct(38, 360) + ';height:' + pct(54, 480) + '"></button>');
 
 /* ── 방별 상세 내용 ───────────────────────── */
 var LOUNGE_LINES = [
-  '오늘도 대장님 지휘 아래 세 부서가 잘 돌아갔어요. 21:40 롱폼 공개만 확인하면 오늘 임무 끝! ☕',
+  '오늘도 대장님 지휘 아래 네 책상이 잘 돌아갔어요. 21:40 롱폼 공개만 확인하면 오늘 임무 끝! ☕',
   '구독자는 원래 천천히 붙어요. 대장님은 이미 매일 올리는 사람이니까요 🌿',
   '잘 만든 워크북 하나가 몇 달 치 쇼츠보다 오래 팔릴 수 있어요. 스마트스토어실 화이팅! 🛒',
   '블로그 6번 글은 숫자까지 다 짚어서 정말 잘 나왔어요. 이 톤으로 쭉 가면 돼요 📗',
@@ -793,6 +913,33 @@ var sheetTitle = document.getElementById('sheetTitle');
 var sheetSub = document.getElementById('sheetSub');
 
 var DETAIL = {
+  meet: function(){
+    return { sub:'6인 회의 테이블 · 오늘의 회의 & 공지',
+      html:
+      '<div class="s-card">' +
+        '<div class="s-head"><span class="s-emoji">🗓️</span><div><b>오늘의 회의 기록</b><small>2026. 11. 29 (일)</small></div></div>' +
+        '<ul class="s-list">' +
+          '<li><span class="k">09:00</span><span class="v">인생2막 쇼츠 「6가지 방법」 공개 완료</span></li>' +
+          '<li><span class="k">19:41</span><span class="v">블로그 6번 글 <b>낙상 예방 체크리스트</b> 보완해 재발행</span></li>' +
+          '<li><span class="k">20:00</span><span class="v">결혼의 참맛 20:00 편 공개</span></li>' +
+          '<li><span class="k">21:40</span><span class="v">인생2막 롱폼(황혼 소개팅) 공개 <b>대기 → 확인</b></span></li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="s-card">' +
+        '<div class="s-head"><span class="s-emoji">📢</span><div><b>공지사항</b><small>이번 주 할 일</small></div></div>' +
+        '<ul class="s-list">' +
+          '<li><span class="k">내일</span><span class="v">서브 폰 <b>eSIM 개통</b> → 인생2막 업로드 분업</span></li>' +
+          '<li><span class="k">블로그</span><span class="v">7번 글 소재 정하기 · 매일 10:30 / 15:30 두 편</span></li>' +
+          '<li><span class="k">스토어</span><span class="v">상세페이지·썸네일 → 100만 원 프로젝트</span></li>' +
+        '</ul>' +
+      '</div>' +
+      '<p class="s-note">🌿 대회의실 화분을 눌러도 이 회의록이 열려요. 회의가 끝나면 여기서 한 번에 확인!</p>' +
+      '<div class="s-actions">' +
+        '<button class="primary" data-goto="tasks">📋 작업실 열기</button>' +
+        '<button data-goto="links">🔗 바로가기</button>' +
+      '</div>'
+    };
+  },
   chief: function(){
     return { sub:'수니 대장님 · 오늘의 지휘 상황판',
       html:
@@ -827,17 +974,30 @@ var DETAIL = {
         '</ul>' +
         '<a class="s-link" href="https://www.youtube.com/@replay_judy" target="_blank" rel="noopener">채널 열기 ↗</a>' +
       '</div>' +
+      '<div class="s-card" style="background:linear-gradient(160deg,#FDF6F4,#FBE9E4)">' +
+        '<ul class="s-list">' +
+          '<li><span class="k">옆자리</span><span class="v">🌸 <b>인생2막로맨스</b>는 로맨스 담당(토리) 책상에서 확인하세요.</span></li>' +
+        '</ul>' +
+      '</div>' +
+      '<p class="s-note">🔔 오늘 마지막 확인: 20:00 편이 정상 공개됐는지, 채널 주인 댓글은 달렸는지.</p>' +
+      '<div class="s-actions"><button class="primary" data-goto="tasks">📋 할 일에 추가된 항목 보기</button></div>'
+    };
+  },
+  romance: function(){
+    return { sub:'토리 · 인생2막로맨스 담당',
+      html:
       '<div class="s-card">' +
         '<div class="s-head"><span class="s-emoji">💞</span><div><b>인생2막로맨스</b><small>@인생2막로맨스 · 6070 황혼 로맨스</small></div></div>' +
         '<ul class="s-list">' +
           '<li><span class="k">오늘 공개</span><span class="v">「6가지 방법」 쇼츠 공개 완료</span></li>' +
           '<li><span class="k">예약</span><span class="v"><b>21:40</b> 롱폼(황혼 소개팅) 공개 대기</span></li>' +
-          '<li><span class="k">편성</span><span class="v">09:00 · 19:00 (하루 2편) · 40초 안팎 단편</span></li>' +
+          '<li><span class="k">편성</span><span class="v">09:00 · 19:00 (하루 2편) · 30~45초 단편</span></li>' +
+          '<li><span class="k">성과</span><span class="v">구독 <b>10명</b>(11/27) · 마트 편 1,263뷰</span></li>' +
         '</ul>' +
         '<a class="s-link" href="https://www.youtube.com/channel/UCUJ5KfwCoUDdnzxxonBXhZQ" target="_blank" rel="noopener">채널 열기 ↗</a>' +
       '</div>' +
-      '<p class="s-note">🔔 오늘 마지막 확인: 21:40 롱폼이 정상 공개됐는지, 채널 주인 댓글은 달렸는지.</p>' +
-      '<div class="s-actions"><button class="primary" data-goto="tasks">📋 할 일에 추가된 항목 보기</button></div>'
+      '<p class="s-note">🌸 수위 없는 첫사랑·재회물만 · 마트·공원·병원 로비 같은 일상 공간 단편이 잘 붙어요.</p>' +
+      '<div class="s-actions"><button class="primary" data-goto="tasks">📋 작업실 열기</button></div>'
     };
   },
   blog: function(){
@@ -914,8 +1074,8 @@ function closeSheet(){
   if(lastFocus && lastFocus.focus) lastFocus.focus();
 }
 
-grid.addEventListener('click', function(e){
-  var btn = e.target.closest('.room');
+planBox.addEventListener('click', function(e){
+  var btn = e.target.closest('.hot');
   if(!btn) return;
   lastFocus = btn;
   openRoom(btn.getAttribute('data-room'));
