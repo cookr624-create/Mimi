@@ -196,7 +196,7 @@
     border:1px solid #EFDFC4;border-radius:20px;
     padding:12px 13px;box-shadow:0 7px 18px rgba(122,78,36,.08);
   }
-  .brief-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:8px}
+  .brief-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:5px}
   .brief-head .bico{
     flex:0 0 34px;width:34px;height:34px;border-radius:11px;
     display:flex;align-items:center;justify-content:center;font-size:16px;
@@ -207,12 +207,12 @@
   .brief-head b{display:block;font-size:13px;font-weight:800;color:#3F2F22;letter-spacing:-.4px}
   .brief-head small{display:block;font-size:9.4px;font-weight:700;color:#A9977F;margin-top:2px;letter-spacing:-.15px}
   .stamp{
-    flex:0 0 auto;text-align:right;
-    background:#FFF4DB;border:1px solid #EEDCBB;border-radius:9px;
-    padding:4px 7px 3.5px;line-height:1.25;white-space:nowrap;
+    display:flex;align-items:center;justify-content:flex-end;gap:5px;
+    margin:-2px 0 8px;font-size:8.6px;font-weight:800;color:#B09A78;
+    letter-spacing:-.1px;white-space:nowrap;
   }
-  .stamp span{display:block;font-size:8px;font-weight:800;color:#B09A78;letter-spacing:-.1px}
-  .stamp b{display:block;font-size:9.4px;font-weight:800;color:#7A4E24;letter-spacing:-.2px;margin-top:1px}
+  .stamp span{font-size:8.6px;font-weight:800;color:#B09A78;letter-spacing:-.1px}
+  .stamp b{font-size:9.2px;font-weight:800;color:#8A6334;letter-spacing:-.1px}
 
   .dept-list{display:flex;flex-direction:column}
   .dept{display:flex;gap:9px;padding:9px 0;border-top:1px dashed #F1E5D1}
@@ -931,7 +931,7 @@ function loungeScene(x, y, w, h){
 /* ── 방(구획) 정보 ───────────────────────── */
 var ROOMS = [
   { key:'meet',    x:19,  y:19,  w:76,  h:442, icon:'🏛️', name:'대회의실',   fill:'#FBF1DE', op:.7,
-    who:'<b><span class="led"></span>브리핑 보드</b><i>11-30 08:00 기준</i>' },
+    who:'<b><span class="led"></span>브리핑 보드</b><i>08:00 기준</i>' },
   { key:'chief',   x:100, y:19,  w:241, h:118, icon:'🎯', name:'지휘실',     badge:'대장', badgeCls:'t-boss', whoCls:'left',
     who:'<b>수니 대장님</b><i>노션 지시서 감시 중</i>' },
   { key:'youtube', x:100, y:142, w:118, h:112, icon:'🎬', name:'유툽 담당',   badge:'예약완료', badgeCls:'t-ok',
@@ -1041,7 +1041,7 @@ function briefHTML(mini){
   return '<div class="brief-head">' +
       '<span class="bico">🏛️</span>' +
       '<div class="btxt"><b>대회의실 브리핑</b><small>부서별 최신 보고 · 협업 로그</small></div>' +
-      '<div class="stamp"><span>마지막 업데이트</span><b>' + BRIEF_AT + '</b></div>' +
+      '<div class="stamp"><span>🕒 마지막 업데이트</span><b>' + BRIEF_AT + '</b></div>' +
     '</div>' +
     deptRowsHTML() +
     (mini ? '' : '<div class="tl"><div class="tl-h"><span>주고받은 보고</span><i>최신순</i></div>' +
