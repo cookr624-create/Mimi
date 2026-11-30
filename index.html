@@ -64,29 +64,122 @@
     box-shadow:0 2px 6px rgba(95,140,100,.10);white-space:nowrap;letter-spacing:-.2px;
   }
 
-  /* ── 탭 ─────────────────────────────── */
-  .tabs{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-    background:rgba(255,255,255,.94);
-    border:1px solid var(--line);
-    border-radius:18px;padding:5px;
-    box-shadow:var(--shadow-sm);
-    position:sticky;top:6px;z-index:30;
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  /* ── 발행 목록 대시보드 ──────────────── */
+  .dash{
+    background:#fff;border:1px solid #ECECEC;border-radius:22px;
+    padding:11px 10px 9px;margin-bottom:13px;
+    box-shadow:0 8px 22px rgba(122,78,36,.08), 0 1px 2px rgba(0,0,0,.03);
   }
-  .tab{
-    appearance:none;border:0;background:transparent;cursor:pointer;
-    border-radius:14px;padding:9px 1px 8px;
-    display:flex;flex-direction:column;align-items:center;gap:3px;
-    font-size:12px;font-weight:800;color:#8B7965;letter-spacing:-.3px;
-    line-height:1.15;transition:background .2s,color .2s,transform .12s;
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .seg-btn{
+    appearance:none;cursor:pointer;border:1.5px solid #EAEAEA;background:#fff;
+    border-radius:999px;min-height:45px;padding:0 10px;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    font-size:15.5px;font-weight:800;color:#484848;letter-spacing:-.6px;line-height:1;
+    transition:background .18s,box-shadow .18s,border-color .18s,transform .1s;
   }
-  .tab .ico{font-size:18px;line-height:1}
-  .tab:active{transform:scale(.96)}
-  .tab.on{
-    background:linear-gradient(180deg,#8E5C2C 0%,#73441D 100%);
-    color:#FFF7E9;
-    box-shadow:0 5px 12px rgba(115,68,29,.30), inset 0 1px 0 rgba(255,255,255,.18);
+  .seg-btn:active{transform:scale(.985)}
+  .seg-btn.on{
+    background:#FFE033;border-color:#FFE033;color:#141414;
+    box-shadow:0 5px 14px rgba(255,205,0,.40);
+  }
+  .badge{
+    min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:#FF3B30;color:#fff;
+    font-size:12px;font-weight:800;line-height:21px;text-align:center;letter-spacing:0;
+    box-shadow:0 2px 6px rgba(255,59,48,.32);flex:0 0 auto;
+  }
+  .seg-btn.on .badge{box-shadow:0 2px 6px rgba(0,0,0,.20)}
+
+  .chan-row{
+    display:flex;gap:6px;overflow-x:auto;margin-top:11px;padding:11px 1px 1px;
+    border-top:1px solid #F1F1F1;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .chan-row::-webkit-scrollbar{display:none}
+  .cpill{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;
+    height:34px;padding:0 10px;border-radius:999px;background:#fff;
+    border:1.5px solid #EDEDED;color:#4C4C4C;
+    font-size:12px;font-weight:800;letter-spacing:-.5px;white-space:nowrap;cursor:pointer;
+    transition:background .16s,border-color .16s,transform .1s;
+  }
+  .cpill:active{transform:scale(.97)}
+  .cpill.on{box-shadow:0 3px 9px rgba(0,0,0,.07)}
+
+  .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  #tileBlock{margin-top:11px;padding-top:11px;border-top:1px solid #F1F1F1}
+  #tileBlock .tiles + .tiles{margin-top:6px}
+  .tile{
+    appearance:none;cursor:pointer;border:1.5px solid #EDEDED;background:#fff;border-radius:13px;
+    padding:7px 2px 6px;min-height:79px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    color:#3F3F3F;line-height:1.15;transition:background .16s,border-color .16s,box-shadow .16s,transform .1s;
+  }
+  .tile:active{transform:scale(.97)}
+  .t-ico{font-size:16px;line-height:1;margin-bottom:2px}
+  .t-lbl{font-size:10.5px;font-weight:800;letter-spacing:-.6px;text-align:center;word-break:keep-all;color:#4A4A4A}
+  .t-num{font-size:14px;font-weight:800;color:#2B2B2B;margin-top:1px}
+  .tile.on{background:#FFE033;border-color:#FFE033;box-shadow:0 4px 12px rgba(255,205,0,.38)}
+  .tile.on .t-lbl,.tile.on .t-num{color:#141414}
+  .dash-cap{margin:10px 2px 0;text-align:right;font-size:10.5px;font-weight:800;color:#B3A38F;letter-spacing:-.2px}
+
+  /* ── 목록 ───────────────────────────── */
+  .list-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:2px 4px 2px}
+  .list-head b{font-size:17px;font-weight:800;letter-spacing:-.6px;color:#3B2B1E}
+  .list-head span{font-size:12.5px;font-weight:800;color:#8A7864;letter-spacing:-.2px}
+  .filter-note{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 4px 9px;font-size:12px;font-weight:700;color:#A08D77;letter-spacing:-.2px}
+  .freset{
+    appearance:none;cursor:pointer;border:1px solid #EBD9BE;background:#FFF9EE;color:#8A5F2E;
+    border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;letter-spacing:-.2px;
+  }
+  .grp{display:flex;align-items:center;gap:7px;margin:13px 5px 8px;font-size:11.5px;font-weight:800;color:#A08D77;letter-spacing:-.2px}
+  .grp:first-child{margin-top:2px}
+  .grp::after{content:"";flex:1;height:1px;background:#EDE1CF}
+  .item{
+    position:relative;display:block;width:100%;text-align:left;cursor:pointer;
+    background:#fff;border:1px solid #EFE2CE;border-radius:16px;
+    padding:11px 12px 10px 15px;margin-bottom:8px;overflow:hidden;
+    box-shadow:0 3px 10px rgba(122,78,36,.06);font-family:inherit;
+    transition:transform .12s, box-shadow .16s;
+  }
+  .item:active{transform:scale(.99);box-shadow:0 2px 7px rgba(122,78,36,.07)}
+  .it-bar{position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 4px 4px 0;opacity:.85}
+  .it-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .it-ch{font-size:11.5px;font-weight:800;color:#7C6852;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .it-st{flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 7px;border-radius:999px;border:1px solid transparent;letter-spacing:-.2px}
+  .st-pending{background:#FFEEEE;color:#D53434;border-color:#FFD3D3}
+  .st-approved{background:#EAF6EE;color:#2C7A4C;border-color:#CFE8D7}
+  .st-published{background:#EEF3FB;color:#3A6CAB;border-color:#D6E2F4}
+  .st-review{background:#FFF6E4;color:#A4701A;border-color:#F4E2BF}
+  .it-title{display:block;font-size:15.5px;font-weight:800;color:#37271A;letter-spacing:-.4px;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+  .it-meta{display:block;margin-top:3px;font-size:12.5px;font-weight:700;color:#8B7A66;letter-spacing:-.2px}
+  .it-ask{
+    display:block;margin-top:7px;padding:7px 9px;border-radius:10px;
+    background:#FFF6DF;border:1px solid #F4E3C0;color:#7A5322;
+    font-size:12.5px;font-weight:800;line-height:1.45;letter-spacing:-.25px;word-break:keep-all;
+  }
+  .empty{
+    background:#fff;border:1px dashed #E7D6BD;border-radius:16px;padding:20px 14px;
+    text-align:center;font-size:13.5px;font-weight:800;color:#9C8B78;letter-spacing:-.2px;line-height:1.6;
+  }
+
+  /* ── 섹션 제목·서랍 이동 ─────────────── */
+  .sec-title{display:flex;align-items:center;gap:8px;margin:20px 4px 10px}
+  .sec-title span{font-size:14.5px;font-weight:800;color:#5A4632;letter-spacing:-.4px}
+  .sec-title::after{content:"";flex:1;height:1px;background:#EDE1CF}
+  .drawers{margin:16px 0 4px}
+  .dr-head{font-size:12px;font-weight:800;color:#A08D77;letter-spacing:-.2px;margin:0 5px 8px}
+  .dr-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .dr-btn{
+    appearance:none;cursor:pointer;background:#fff;border:1px solid #EFE2CE;border-radius:14px;
+    padding:11px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;
+    font-size:12.5px;font-weight:800;color:#6B5333;letter-spacing:-.3px;
+    box-shadow:0 3px 9px rgba(122,78,36,.06);min-height:56px;
+  }
+  .dr-btn span{font-size:18px;line-height:1}
+  .back-row{padding:2px 0 10px}
+  .back-btn{
+    appearance:none;cursor:pointer;border:1px solid #EBD9BE;background:#fff;color:#7A4E24;
+    border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;letter-spacing:-.3px;min-height:40px;
   }
 
   /* ── 패널 ───────────────────────────── */
@@ -465,23 +558,34 @@
     <div class="status">🟢 4명 가동</div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="비서실 메뉴">
-    <button class="tab on" role="tab" data-tab="map" aria-selected="true"><span class="ico">💬</span>진행·대화</button>
-    <button class="tab" role="tab" data-tab="tasks" aria-selected="false"><span class="ico">📋</span>작업실</button>
-    <button class="tab" role="tab" data-tab="memo" aria-selected="false"><span class="ico">📝</span>메모</button>
-    <button class="tab" role="tab" data-tab="links" aria-selected="false"><span class="ico">🔗</span>바로가기</button>
-  </nav>
+  <!-- ══ 발행 목록 · 대표 할 일 ══ -->
+  <section class="panel on" id="p-map" role="tabpanel" aria-label="발행 목록">
 
-  <!-- ══ 진행·대화 ══ -->
-  <section class="panel on" id="p-map" role="tabpanel" aria-label="진행·대화">
-
-    <div class="board-head">
-      <div>
-        <h2>오늘의 진행</h2>
-        <p>11월 30일 (월) · <span id="clockChip">--:--</span> 기준</p>
+    <div class="dash">
+      <div class="seg" role="tablist" aria-label="보기 선택">
+        <button class="seg-btn on" role="tab" aria-selected="true" data-mode="list">📋 발행 목록</button>
+        <button class="seg-btn" role="tab" aria-selected="false" data-mode="todo">👑 대표 할 일 <span class="badge" id="todoBadge">0</span></button>
       </div>
+
+      <div class="chan-row" id="chanPills" aria-label="채널 필터"></div>
+
+      <div id="tileBlock">
+        <div class="tiles" id="statusTiles" aria-label="상태별 개수"></div>
+        <div class="tiles" id="chanTiles" aria-label="채널별 개수"></div>
+      </div>
+
+      <div class="dash-cap"><span id="clockChip">18:05</span> 기준 · 항목에서 자동 계산</div>
     </div>
 
+    <div class="list-head">
+      <b id="listTitle">📋 발행 목록</b>
+      <span id="listCount">0건</span>
+    </div>
+    <div class="filter-note" id="filterNote"></div>
+
+    <div id="itemList"></div>
+
+    <div class="sec-title"><span>🎬 부서별 오늘 진행</span></div>
     <div id="deptCards"></div>
 
     <section class="chat" aria-label="피클 대화와 교차검수">
@@ -514,11 +618,21 @@
       </div>
     </section>
 
+    <div class="drawers">
+      <div class="dr-head">🗂 다른 서랍</div>
+      <div class="dr-row">
+        <button class="dr-btn" data-goto="tasks"><span>📋</span>작업실</button>
+        <button class="dr-btn" data-goto="memo"><span>📝</span>메모</button>
+        <button class="dr-btn" data-goto="links"><span>🔗</span>바로가기</button>
+      </div>
+    </div>
+
     <p class="honest">피클끼리 실제 대화한 내용을 콩떡이 요약해 올리는 보드예요 · 할 일·메모는 이 폰에만 저장돼요</p>
   </section>
 
   <!-- ══ 작업실 ══ -->
   <section class="panel" id="p-tasks" role="tabpanel" aria-label="작업실">
+    <div class="back-row"><button class="back-btn" data-goto="map">← 발행 목록</button></div>
     <div class="sec-head">
       <h2>📋 작업실</h2>
       <p>수니님 할 일을 적어 두고 하나씩 지워 보세요. 이 폰에 자동 저장돼요.</p>
@@ -541,6 +655,7 @@
 
   <!-- ══ 메모 ══ -->
   <section class="panel" id="p-memo" role="tabpanel" aria-label="메모">
+    <div class="back-row"><button class="back-btn" data-goto="map">← 발행 목록</button></div>
     <div class="sec-head">
       <h2>📝 메모</h2>
       <p>떠오르는 생각·대본 아이디어를 바로 적어 두세요.</p>
@@ -559,6 +674,7 @@
 
   <!-- ══ 바로가기 ══ -->
   <section class="panel" id="p-links" role="tabpanel" aria-label="바로가기">
+    <div class="back-row"><button class="back-btn" data-goto="map">← 발행 목록</button></div>
     <div class="sec-head">
       <h2>🔗 바로가기</h2>
       <p>방마다 쓰는 진짜 페이지들이에요. 누르면 새 창으로 열려요.</p>
@@ -590,9 +706,9 @@
         <span class="txt"><b>우리집 요양 백과</b><small>blog.naver.com/kimsuh2 · 요양·돌봄 정보</small></span>
         <span class="go">↗</span>
       </a>
-      <a class="link" href="https://m.blog.naver.com/kimsuh2/224497984095" target="_blank" rel="noopener">
+      <a class="link" href="https://m.blog.naver.com/kimsuh2/224498327179" target="_blank" rel="noopener">
         <span class="ico sage">🧠</span>
-        <span class="txt"><b>7번 글 · 치매안심센터 무료 지원</b><small>인지지원등급 신청 가이드, 11/30 11:25 발행</small></span>
+        <span class="txt"><b>8번 글 · 요양보호사와 간병인 차이</b><small>비용·정부지원 정리, 11/30 발행</small></span>
         <span class="go">↗</span>
       </a>
       <a class="link" href="https://blog.naver.com/GoBlogWrite.naver" target="_blank" rel="noopener">
@@ -941,7 +1057,7 @@ function planSVG(){
 }
 
 /* ── 진행 카드 · 피클 대화 데이터 ─────────── */
-var BOARD_AT = '13:36';
+var BOARD_AT = '18:05';
 
 var DEPTS = [
   {
@@ -950,7 +1066,8 @@ var DEPTS = [
     metric:'구독자 20명 · 48h 6,123뷰',
     rows:[
       { k:'오늘 20:00', v:'<b>TOP 5</b> 쇼츠 공개 예약 완료' },
-      { k:'내일 08:00', v:'<b>실화 바탕</b> 쇼츠 예약 완료' }
+      { k:'내일 08:00', v:'<b>실화 바탕</b> 쇼츠 예약 완료' },
+      { k:'대기', v:'내일 12:30 이후 <b>슬롯 운영 방향</b> 결정' }
     ]
   },
   {
@@ -958,28 +1075,28 @@ var DEPTS = [
     tag:'인증 대기', tagCls:'t-busy',
     metric:'11편 「비 오는 날 첫사랑」 공개 완료',
     rows:[
-      { k:'영상', v:'<a href="https://youtube.com/shorts/YxTliydhlps" target="_blank" rel="noopener">11편 「비 오는 날 첫사랑」</a> 공개 완료' },
-      { k:'롱폼', v:'롱폼까지 <b>3편</b> 올렸어요' },
+      { k:'영상', v:'<a href="https://youtube.com/shorts/YxTliydhlps" target="_blank" rel="noopener">11편 「비 오는 날 첫사랑」</a> 11/30 공개' },
+      { k:'대본', v:'신작 쇼츠 대본 <b>3편</b> 준비 · 제작할 편 선택 대기' },
       { k:'대기', v:'전화번호 인증만 남았어요' }
     ]
   },
   {
     key:'blog', tone:'sage', ico:'📝', name:'루루', chan:'우리집 요양 백과 · @suhyeon23',
-    tag:'전담 인계', tagCls:'t-ok',
-    metric:'7번 글 발행 완료 · 오늘 15:30부터 루루 전담',
+    tag:'9·10번 예약', tagCls:'t-ok',
+    metric:'8번 글까지 발행 완료 · 12/01 두 편 예약',
     rows:[
-      { k:'7번 글', v:'<a href="https://m.blog.naver.com/kimsuh2/224497984095" target="_blank" rel="noopener">치매안심센터 무료 지원·인지지원등급</a> 11:25 발행 완료' },
-      { k:'오늘 15:30', v:'<b>8번 글</b>부터 루루 전담 인계 완료 <b>(시니어 건강·입원 준비)</b>' }
+      { k:'8번 글', v:'<a href="https://m.blog.naver.com/kimsuh2/224498327179" target="_blank" rel="noopener">요양보호사와 간병인 차이</a> 11/30 발행 완료' },
+      { k:'9·10번', v:'9번 <b>12/01 10:30</b> · 10번 <b>12/01 15:30</b> 예약 (콩떡 검수 OK)' }
     ]
   },
   {
     key:'store', tone:'gold', ico:'📚', name:'장원혁 비서', chan:'학습실 · 스토어',
-    tag:'완성', tagCls:'t-ok',
-    metric:'인지학습지 3종 수정본 수령',
+    tag:'01권 전달', tagCls:'t-ok',
+    metric:'01권 「겨울 살림」 검수 통과 · 전달 완료',
     rows:[
-      { k:'3종', v:'정렬·글자 확대 수정본 수령 <b>(전통시장·꽃과과일·요양백과)</b>' },
-      { k:'워크북', v:'<b>15장</b> 완성 · 1쪽 수리추리력 수정 완료' },
-      { k:'색칠공부', v:'겨울 색칠공부 <b>15장</b> 완성' }
+      { k:'01권', v:'<b>12쪽 + 정답 2쪽</b> · 콩떡 검수 통과 후 전달' },
+      { k:'PDF', v:'겨울 색칠공부 <b>15장</b> · 프리미엄 인지학습지 <b>15장</b> 완성' },
+      { k:'대기', v:'2권·색칠·오리기 권 진행 여부 · 스토어 상품 등록' }
     ]
   }
 ];
@@ -1001,6 +1118,224 @@ function deptCardsHTML(){
   }).join('');
 }
 document.getElementById('deptCards').innerHTML = deptCardsHTML();
+
+/* ── 발행 목록 데이터 (2026-11-30 18:05 기준) ─── */
+var CHANS = {
+  marriage:{ name:'결혼의 참맛', tile:'결혼의 참맛', ico:'🎬', color:'#E2493F', tint:'#FDECEA', border:'#F6C7C2', strong:'#B93A31', room:'youtube', by:'콩떡' },
+  romance:{ name:'인생2막로맨스', tile:'인생2막<br>로맨스', ico:'💕', color:'#D0509B', tint:'#FCEAF3', border:'#F2C6DD', strong:'#A93C7C', room:'romance', by:'토리' },
+  blog:{ name:'요양 백과', tile:'요양 백과', ico:'📝', color:'#2E9B5B', tint:'#EAF7EF', border:'#C3E6CF', strong:'#247A48', room:'blog', by:'루루' },
+  sheet:{ name:'학습지', tile:'학습지', ico:'📚', color:'#3B77D6', tint:'#ECF2FD', border:'#C5D9F6', strong:'#2E60AE', room:'store', by:'장원혁' }
+};
+var CH_ORDER = ['marriage','romance','blog','sheet'];
+
+var STS = {
+  review:{ name:'검수중', ico:'🔍' },
+  pending:{ name:'승인대기', ico:'👑' },
+  approved:{ name:'승인완료', ico:'✅' },
+  published:{ name:'발행완료', ico:'🚀' }
+};
+var ST_ORDER = ['review','pending','approved','published'];
+
+var ITEMS = [
+  /* 결혼의 참맛 */
+  { ch:'marriage', st:'published', t:'쇼츠 10편', m:'11/30 12:30 공개', d:'2026-11-30 12:30' },
+  { ch:'marriage', st:'published', t:'쇼츠 9편', m:'11/30 08:00 공개', d:'2026-11-30 08:00' },
+  { ch:'marriage', st:'published', t:'8편 · 명절 편', m:'기존 공개편', d:'2026-11-24 19:00' },
+  { ch:'marriage', st:'published', t:'시즌2 1편', m:'기존 공개편', d:'2026-11-25 19:00' },
+  { ch:'marriage', st:'published', t:'시즌2 2편', m:'기존 공개편', d:'2026-11-26 19:00' },
+  { ch:'marriage', st:'published', t:'유사 채널 5곳 워밍업', m:'댓글·좋아요 활동 완료', d:'2026-11-30 09:00' },
+  { ch:'marriage', st:'approved', t:'TOP 5 쇼츠', m:'11/30 20:00 예약 발행', d:'2026-11-30 20:00' },
+  { ch:'marriage', st:'approved', t:'[실화 바탕] 결혼식 혼자 입장', m:'12/01 08:00 예약 발행', d:'2026-12-01 08:00' },
+  { ch:'marriage', st:'pending', t:'12/01 12:30 이후 쇼츠 슬롯 운영 방향', m:'내일 점심 슬롯부터 적용', d:'2026-12-01 12:30', ask:'하루 몇 편, 어느 시간대에 걸지 정해 주세요' },
+
+  /* 인생2막로맨스 */
+  { ch:'romance', st:'published', t:'11편 「비 오는 날, 30년 만에 다시 만난 첫사랑」', m:'11/30 공개 · 롱폼', d:'2026-11-30 10:00' },
+  { ch:'romance', st:'published', t:'기존 쇼츠 · 마트 편', m:'기존 공개편', d:'2026-11-26 19:00' },
+  { ch:'romance', st:'published', t:'기존 쇼츠 · 우산·강아지 편', m:'기존 공개편', d:'2026-11-27 19:00' },
+  { ch:'romance', st:'published', t:'기존 쇼츠 · 11/28 업로드분', m:'기존 공개편', d:'2026-11-28 19:00' },
+  { ch:'romance', st:'published', t:'유사 채널 5곳 워밍업', m:'댓글·좋아요 활동 완료', d:'2026-11-30 09:00' },
+  { ch:'romance', st:'pending', t:'신작 쇼츠 대본 3편 중 제작할 편 선택', m:'대본 3편 준비 완료', d:'2026-11-30 17:00', ask:'3편 중 먼저 만들 1편을 골라 주세요' },
+  { ch:'romance', st:'pending', t:'채널 전화번호 인증', m:'인증하면 맞춤 썸네일이 열려요', d:'2026-11-30 16:00', ask:'수니님 폰으로 1분 인증이면 끝나요' },
+
+  /* 요양 백과 */
+  { ch:'blog', st:'published', t:'8번 · 요양보호사와 간병인 차이, 비용·정부지원 정리', m:'11/30 발행 완료 · 루루', d:'2026-11-30 16:00' },
+  { ch:'blog', st:'published', t:'7번 · 치매안심센터 무료 지원·인지지원등급', m:'11/30 11:25 발행', d:'2026-11-30 11:25' },
+  { ch:'blog', st:'published', t:'6번 · 어르신 낙상 예방, 집 안 안전 점검', m:'11/29 16:27 발행', d:'2026-11-29 16:27' },
+  { ch:'blog', st:'published', t:'5번 · 복지용구 품목과 신청 절차 (연 160만 원)', m:'11/29 11:12 발행', d:'2026-11-29 11:12' },
+  { ch:'blog', st:'published', t:'4번 · 요양병원 면회 준비와 간병비·상급병실료', m:'11/28 15:57 발행', d:'2026-11-28 15:57' },
+  { ch:'blog', st:'published', t:'3번 · 재가급여 vs 시설급여 차이와 본인부담금', m:'11/28 발행', d:'2026-11-28 12:00' },
+  { ch:'blog', st:'published', t:'2번 · 부모님 요양병원 입원 전 준비물 체크리스트', m:'11/28 08:30 발행', d:'2026-11-28 08:30' },
+  { ch:'blog', st:'published', t:'1번 · 노인장기요양보험 등급 신청 방법과 절차', m:'11/27 발행', d:'2026-11-27 20:00' },
+  { ch:'blog', st:'approved', t:'9번 · 장기요양·복지 제도 주제', m:'12/01 10:30 예약 발행', d:'2026-12-01 10:30' },
+  { ch:'blog', st:'approved', t:'10번 · 시니어 건강·입원 준비 주제', m:'12/01 15:30 예약 발행', d:'2026-12-01 15:30' },
+
+  /* 학습지·스토어 */
+  { ch:'sheet', st:'published', t:'겨울 색칠공부 15장 PDF', m:'완성 · 인쇄용', d:'2026-11-30 12:00' },
+  { ch:'sheet', st:'published', t:'프리미엄 인지학습지 15장 PDF', m:'완성 · 인쇄용', d:'2026-11-30 12:00' },
+  { ch:'sheet', st:'approved', t:'01권 겨울 살림 (12쪽 + 정답 2쪽)', m:'콩떡 검수 통과 · 전달 완료', d:'2026-11-30 17:00' },
+  { ch:'sheet', st:'pending', t:'01권 확인 후 2권·색칠·오리기 권 제작', m:'01권 보신 뒤 진행 여부', d:'2026-11-30 17:30', ask:'01권 보시고 다음 권 진행 여부를 알려 주세요' },
+  { ch:'sheet', st:'pending', t:'스마트스토어 상품 등록', m:'판매 페이지·가격·구성', d:'2026-11-30 17:30', ask:'판매 구성을 정해 주시면 바로 올릴게요' }
+];
+
+/* ── 발행 목록 상태 ─────────────────────── */
+var state = { mode:'list', ch:'all', st:'all' };
+
+function countItems(ch, st){
+  var n = 0;
+  ITEMS.forEach(function(it){
+    if(ch !== 'all' && it.ch !== ch) return;
+    if(st !== 'all' && it.st !== st) return;
+    n++;
+  });
+  return n;
+}
+
+function visibleItems(){
+  var out = ITEMS.filter(function(it){
+    if(state.mode === 'todo' && it.st !== 'pending') return false;
+    if(state.ch !== 'all' && it.ch !== state.ch) return false;
+    if(state.mode === 'list' && state.st !== 'all' && it.st !== state.st) return false;
+    return true;
+  });
+  out.sort(function(a, b){
+    var sa = ST_ORDER.indexOf(a.st), sb = ST_ORDER.indexOf(b.st);
+    if(sa !== sb) return sa - sb;
+    return String(b.d || '').localeCompare(String(a.d || ''));
+  });
+  return out;
+}
+
+function renderSeg(){
+  Array.prototype.forEach.call(document.querySelectorAll('.seg-btn'), function(b){
+    var on = b.getAttribute('data-mode') === state.mode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.getElementById('todoBadge').textContent = countItems('all', 'pending');
+}
+
+function renderChanPills(){
+  document.getElementById('chanPills').innerHTML = CH_ORDER.map(function(k){
+    var c = CHANS[k], on = state.ch === k;
+    var st = 'border-color:' + (on ? c.color : c.border) + ';';
+    if(on) st += 'background:' + c.tint + ';color:' + c.strong + ';';
+    return '<button class="cpill' + (on ? ' on' : '') + '" data-ch="' + k + '" style="' + st + '"' +
+      ' aria-pressed="' + (on ? 'true' : 'false') + '" title="' + c.name + ' 필터">' + c.ico + ' ' + c.name + '</button>';
+  }).join('');
+}
+
+function tileHTML(ico, lbl, num, on, attr){
+  return '<button class="tile' + (on ? ' on' : '') + '" ' + attr + ' aria-pressed="' + (on ? 'true' : 'false') + '">' +
+    '<span class="t-ico">' + ico + '</span><span class="t-lbl">' + lbl + '</span><span class="t-num">' + num + '</span>' +
+  '</button>';
+}
+
+function renderTiles(){
+  var stHTML = tileHTML('📋', '전체', countItems(state.ch, 'all'), state.st === 'all', 'data-st="all"');
+  ST_ORDER.forEach(function(k){
+    stHTML += tileHTML(STS[k].ico, STS[k].name, countItems(state.ch, k), state.st === k, 'data-st="' + k + '"');
+  });
+  document.getElementById('statusTiles').innerHTML = stHTML;
+
+  var chHTML = tileHTML('📁', '전체', countItems('all', state.st), state.ch === 'all', 'data-ch="all"');
+  CH_ORDER.forEach(function(k){
+    chHTML += tileHTML(CHANS[k].ico, CHANS[k].tile, countItems(k, state.st), state.ch === k, 'data-ch="' + k + '"');
+  });
+  document.getElementById('chanTiles').innerHTML = chHTML;
+}
+
+function itemHTML(it){
+  var c = CHANS[it.ch], s = STS[it.st];
+  return '<button class="item" data-room="' + c.room + '" aria-label="' + c.name + ' ' + s.name + ' ' + it.t + ' 자세히 보기">' +
+    '<span class="it-bar" style="background:' + c.color + '"></span>' +
+    '<span class="it-top"><span class="it-ch">' + c.ico + ' ' + c.name + '</span>' +
+      '<span class="it-st st-' + it.st + '">' + s.ico + ' ' + s.name + '</span></span>' +
+    '<span class="it-title">' + it.t + '</span>' +
+    '<span class="it-meta">' + it.m + ' · ' + c.by + '</span>' +
+    (it.ask ? '<span class="it-ask">👑 ' + it.ask + '</span>' : '') +
+  '</button>';
+}
+
+function renderList(){
+  var list = visibleItems();
+  document.getElementById('listTitle').textContent = state.mode === 'todo' ? '👑 대표 할 일' : '📋 발행 목록';
+  document.getElementById('listCount').textContent = list.length + '건';
+
+  var bits = [];
+  if(state.mode === 'todo') bits.push('👑 승인대기만');
+  if(state.ch !== 'all') bits.push(CHANS[state.ch].ico + ' ' + CHANS[state.ch].name);
+  if(state.mode === 'list' && state.st !== 'all') bits.push(STS[state.st].ico + ' ' + STS[state.st].name);
+  document.getElementById('filterNote').innerHTML = bits.length
+    ? bits.join(' · ') + ' <button class="freset" id="freset">초기화</button>'
+    : (state.mode === 'todo' ? '정해 주시면 담당이 바로 움직여요' : '상태·채널 타일을 눌러 걸러 볼 수 있어요');
+
+  var box = document.getElementById('itemList');
+  if(!list.length){
+    box.innerHTML = '<div class="empty">' + (state.mode === 'todo'
+      ? '👑 대표님이 정할 일이 없어요 · 다 처리됐어요'
+      : '이 조건에 맞는 항목이 없어요 · 위의 초기화를 눌러 주세요') + '</div>';
+    return;
+  }
+
+  var html = '', last = '';
+  list.forEach(function(it){
+    if(it.st !== last){
+      var n = list.filter(function(x){ return x.st === it.st; }).length;
+      html += '<div class="grp">' + STS[it.st].ico + ' ' + STS[it.st].name + ' ' + n + '</div>';
+      last = it.st;
+    }
+    html += itemHTML(it);
+  });
+  box.innerHTML = html;
+}
+
+function renderBoard(){
+  document.getElementById('tileBlock').style.display = state.mode === 'todo' ? 'none' : '';
+  renderSeg();
+  renderChanPills();
+  renderTiles();
+  renderList();
+}
+
+Array.prototype.forEach.call(document.querySelectorAll('.seg-btn'), function(b){
+  b.addEventListener('click', function(){
+    state.mode = b.getAttribute('data-mode') === 'todo' ? 'todo' : 'list';
+    if(state.mode === 'todo') state.st = 'all';
+    renderBoard();
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+});
+
+document.getElementById('chanPills').addEventListener('click', function(e){
+  var b = e.target.closest('.cpill');
+  if(!b) return;
+  var k = b.getAttribute('data-ch');
+  state.ch = state.ch === k ? 'all' : k;
+  renderBoard();
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+
+document.getElementById('statusTiles').addEventListener('click', function(e){
+  var b = e.target.closest('.tile');
+  if(!b) return;
+  state.st = b.getAttribute('data-st');
+  renderBoard();
+});
+
+document.getElementById('chanTiles').addEventListener('click', function(e){
+  var b = e.target.closest('.tile');
+  if(!b) return;
+  state.ch = b.getAttribute('data-ch');
+  renderBoard();
+});
+
+document.getElementById('filterNote').addEventListener('click', function(e){
+  if(e.target.id !== 'freset') return;
+  state.st = 'all'; state.ch = 'all';
+  renderBoard();
+});
+
+renderBoard();
 
 /* ── 대화(교차검수) 데이터 ───────────────── */
 var AV = { kd:'ㅋ', lulu:'루', jw:'혁' };
@@ -1106,17 +1441,19 @@ var DETAIL = {
         '<ul class="s-list">' +
           '<li><span class="k">🎬 콩떡</span><span class="v">결혼의 참맛 · 구독 <b>20명</b> · 48h <b>6,123뷰</b> · 20:00 <b>TOP 5</b> · 내일 08:00 <b>실화 바탕</b> 예약 완료</span></li>' +
           '<li><span class="k">🌸 토리</span><span class="v">인생2막 · 11편 「비 오는 날 첫사랑」 <b>공개 완료</b> · 롱폼 3편 · 전화번호 인증 대기</span></li>' +
-          '<li><span class="k">📝 루루</span><span class="v">요양백과 · 7번 글 <b>발행 완료</b> · 오늘 <b>15:30</b> 8번 글부터 <b>전담 인계</b></span></li>' +
-          '<li><span class="k">📚 장원혁</span><span class="v">학습실 · 3종 수정본 수령 · 워크북 <b>15장</b>(1쪽 수리추리력 수정 완료) · 겨울 색칠공부 <b>15장</b> 완성</span></li>' +
+          '<li><span class="k">📝 루루</span><span class="v">요양백과 · <b>1~8번 글</b> 발행 완료 · 9·10번 12/01 예약 (콩떡 검수 OK)</span></li>' +
+          '<li><span class="k">📚 장원혁</span><span class="v">학습실 · <b>01권 겨울 살림</b> 검수 통과·전달 · 인지학습지 <b>15장</b>·색칠공부 <b>15장</b> PDF 완성</span></li>' +
         '</ul>' +
       '</div>' +
       '<div class="s-card">' +
         '<div class="s-head"><span class="s-emoji">📢</span><div><b>오늘 일정</b><small>2026. 11. 30 (월)</small></div></div>' +
         '<ul class="s-list">' +
           '<li><span class="k">11:25</span><span class="v">블로그 <b>7번 글</b> 발행 완료 ✓</span></li>' +
-          '<li><span class="k">15:30</span><span class="v">블로그 <b>8번 글</b> — 루루 전담 인계 ✓</span></li>' +
+          '<li><span class="k">16:00</span><span class="v">블로그 <b>8번 글</b> — 루루 발행 완료 ✓</span></li>' +
+          '<li><span class="k">18:00</span><span class="v">학습지 <b>01권</b> 검수 통과·전달 ✓</span></li>' +
           '<li><span class="k">20:00</span><span class="v">결혼의 참맛 <b>TOP 5</b> 쇼츠 공개</span></li>' +
           '<li><span class="k">내일 08:00</span><span class="v">결혼의 참맛 <b>실화 바탕</b> 쇼츠 공개</span></li>' +
+          '<li><span class="k">내일 10:30</span><span class="v">블로그 <b>9번 글</b> · 15:30 <b>10번 글</b> 예약</span></li>' +
           '<li><span class="k">대기</span><span class="v">인생2막 <b>전화번호 인증</b> 마무리</span></li>' +
         '</ul>' +
       '</div>' +
@@ -1134,10 +1471,10 @@ var DETAIL = {
         '<div class="s-head"><span class="s-emoji">🗒️</span><div><b>오늘의 지휘 기록</b><small>2026. 11. 30 (월)</small></div></div>' +
         '<ul class="s-list">' +
           '<li><span class="k">유튜브</span><span class="v">결혼의 참맛 <b>20:00 TOP 5</b> · 내일 <b>08:00 실화 바탕</b> 예약 완료</span></li>' +
-          '<li><span class="k">블로그</span><span class="v"><b>1~7번</b> 발행 끝 · <b>15:30</b> 8번부터 루루 전담</span></li>' +
-          '<li><span class="k">로맨스</span><span class="v">인생2막 <b>11편</b> 「비 오는 날 첫사랑」 공개 완료</span></li>' +
-          '<li><span class="k">학습실</span><span class="v">워크북 <b>15장</b>·색칠공부 <b>15장</b> 완성 · 1쪽 수리추리력 수정 완료</span></li>' +
-          '<li><span class="k">남은 것</span><span class="v">인생2막 <b>전화번호 인증</b> · 스토어 상세페이지</span></li>' +
+          '<li><span class="k">블로그</span><span class="v"><b>1~8번</b> 발행 끝 · 9·10번 <b>12/01</b> 예약</span></li>' +
+          '<li><span class="k">로맨스</span><span class="v">인생2막 <b>11편</b> 「비 오는 날 첫사랑」 공개 완료 · 대본 3편 대기</span></li>' +
+          '<li><span class="k">학습실</span><span class="v"><b>01권 겨울 살림</b> 검수 통과·전달 · 2권 진행 결정 대기</span></li>' +
+          '<li><span class="k">남은 것</span><span class="v">인생2막 <b>전화번호 인증</b> · 쇼츠 슬롯 방향 · 스토어 등록</span></li>' +
         '</ul>' +
       '</div>' +
       '<div class="s-card" style="background:linear-gradient(160deg,#FFFBF0,#FDF2DE)">' +
@@ -1174,7 +1511,7 @@ var DETAIL = {
         '<div class="s-head"><span class="s-emoji">💞</span><div><b>인생2막로맨스</b><small>@인생2막로맨스 · 6070 황혼 로맨스</small></div></div>' +
         '<ul class="s-list">' +
           '<li><span class="k">11편</span><span class="v">「비 오는 날 첫사랑」 <b>공개 완료</b></span></li>' +
-          '<li><span class="k">롱폼</span><span class="v">롱폼까지 <b>3편</b> 공개</span></li>' +
+          '<li><span class="k">준비</span><span class="v">신작 쇼츠 대본 <b>3편</b> 완료 · 제작할 편 선택 대기</span></li>' +
           '<li><span class="k">대기</span><span class="v"><b>전화번호 인증</b>만 남았어요</span></li>' +
         '</ul>' +
         '<a class="s-link" href="https://youtube.com/shorts/YxTliydhlps" target="_blank" rel="noopener">11편 영상 열기 ↗</a>' +
@@ -1190,12 +1527,12 @@ var DETAIL = {
       '<div class="s-card">' +
         '<div class="s-head"><span class="s-emoji">📗</span><div><b>우리집 요양 백과</b><small>blog.naver.com/kimsuh2 · @suhyeon23</small></div></div>' +
         '<ul class="s-list">' +
-          '<li><span class="k">발행</span><span class="v"><b>1~7번 글</b> 발행 끝</span></li>' +
-          '<li><span class="k">7번 글</span><span class="v">치매안심센터 무료 지원·인지지원등급 가이드 <b>11:25 발행 완료</b></span></li>' +
-          '<li><span class="k">오늘 15:30</span><span class="v"><b>8번 글</b>부터 <b>루루 전담</b> (시니어 건강·입원 준비)</span></li>' +
+          '<li><span class="k">발행</span><span class="v"><b>1~8번 글</b> 발행 끝</span></li>' +
+          '<li><span class="k">8번 글</span><span class="v">요양보호사와 간병인 차이·비용 <b>11/30 발행 완료</b></span></li>' +
+          '<li><span class="k">다음</span><span class="v">9번 <b>12/01 10:30</b> · 10번 <b>12/01 15:30</b> 예약 (콩떡 검수 OK)</span></li>' +
           '<li><span class="k">루틴</span><span class="v">매일 <b>10:30</b> · <b>15:30</b> 두 편 (3시간 이상 간격)</span></li>' +
         '</ul>' +
-        '<a class="s-link" href="https://m.blog.naver.com/kimsuh2/224497984095" target="_blank" rel="noopener">7번 글 열기 ↗</a>' +
+        '<a class="s-link" href="https://m.blog.naver.com/kimsuh2/224498327179" target="_blank" rel="noopener">8번 글 열기 ↗</a>' +
         '<a class="s-link" href="https://blog.naver.com/kimsuh2" target="_blank" rel="noopener" style="margin-left:6px">블로그 열기 ↗</a>' +
       '</div>' +
       '<p class="s-note">📌 발행 전엔 앞뒤 맥락·출처·저작권·법적 문구까지 확인하고 검수자 눈으로 한 번 더 통독해요.</p>' +
@@ -1209,10 +1546,9 @@ var DETAIL = {
         '<div class="s-head"><span class="s-emoji">🛒</span><div><b>수채화 인지학습지</b><small>학습실 · 스토어 준비</small></div></div>' +
         '<ul class="s-list">' +
           '<li><span class="k">담당</span><span class="v"><b>장원혁</b> · 친구 비서</span></li>' +
-          '<li><span class="k">3종</span><span class="v">전통시장·꽃과과일·요양백과 <b>정렬·글자 확대 수정본 수령</b></span></li>' +
-          '<li><span class="k">워크북</span><span class="v"><b>15장</b> 완성 · 1쪽 수리추리력 수정 완료</span></li>' +
-          '<li><span class="k">색칠공부</span><span class="v">겨울 색칠공부 <b>15장</b> 완성</span></li>' +
-          '<li><span class="k">남은 일</span><span class="v">스마트스토어 <b>상세페이지·썸네일</b></span></li>' +
+          '<li><span class="k">01권</span><span class="v">「겨울 살림」 <b>12쪽 + 정답 2쪽</b> · 콩떡 검수 통과·전달 완료</span></li>' +
+          '<li><span class="k">PDF</span><span class="v">프리미엄 인지학습지 <b>15장</b> · 겨울 색칠공부 <b>15장</b> 완성</span></li>' +
+          '<li><span class="k">남은 일</span><span class="v">2권·색칠·오리기 권 진행 결정 · 스마트스토어 <b>상품 등록</b></span></li>' +
         '</ul>' +
         '<a class="s-link" href="https://sell.smartstore.naver.com" target="_blank" rel="noopener">스마트스토어 센터 ↗</a>' +
       '</div>' +
@@ -1278,21 +1614,13 @@ sheetBody.addEventListener('click', function(e){
   window.scrollTo({top:0, behavior:'smooth'});
 });
 
-/* ── 탭 ─────────────────────────────────── */
-var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+/* ── 화면(서랍) 전환 ───────────────────── */
 var panels = { map:document.getElementById('p-map'), tasks:document.getElementById('p-tasks'),
                 memo:document.getElementById('p-memo'), links:document.getElementById('p-links') };
 function switchTab(name){
-  tabs.forEach(function(t){
-    var on = t.getAttribute('data-tab') === name;
-    t.classList.toggle('on', on);
-    t.setAttribute('aria-selected', on ? 'true' : 'false');
-  });
+  if(!panels[name]) name = 'map';
   Object.keys(panels).forEach(function(k){ panels[k].classList.toggle('on', k === name); });
 }
-tabs.forEach(function(t){
-  t.addEventListener('click', function(){ switchTab(t.getAttribute('data-tab')); });
-});
 
 /* ── 저장소 ─────────────────────────────── */
 var K_TASK = 'suni-office.tasks.v1';
@@ -1312,13 +1640,14 @@ function save(key, val){
 
 /* ── 할 일 ──────────────────────────────── */
 var DEFAULT_TASKS = [
-  { id:'t1', text:'블로그 7번 글 발행 확인', done:true },
-  { id:'t2', text:'블로그 8번 글 15:30 루루 인계 확인', done:false },
-  { id:'t3', text:'결혼의 참맛 20:00 TOP 5 쇼츠 공개 확인', done:false },
-  { id:'t4', text:'인생2막 전화번호 인증 마무리', done:false },
+  { id:'t1', text:'블로그 8번 글 발행 확인', done:true },
+  { id:'t2', text:'결혼의 참맛 20:00 TOP 5 쇼츠 공개 확인', done:false },
+  { id:'t3', text:'인생2막 전화번호 인증 마무리', done:false },
+  { id:'t4', text:'학습지 01권 확인 후 2권 진행 결정', done:false },
   { id:'t5', text:'인지학습지 1쪽 수리추리력 수정 확인', done:true },
   { id:'t6', text:'겨울 색칠공부 15장 확인', done:true },
-  { id:'t7', text:'인생2막 11편 공개 확인', done:true }
+  { id:'t7', text:'인생2막 11편 공개 확인', done:true },
+  { id:'t8', text:'블로그 9·10번 글 12/01 예약 확인', done:true }
 ];
 
 var tasks = load(K_TASK, DEFAULT_TASKS);
