@@ -896,16 +896,16 @@ function loungeScene(x, y, w, h){
 var ROOMS = [
   { key:'meet',    x:19,  y:19,  w:76,  h:442, icon:'🏛️', name:'대회의실',   fill:'#FBF1DE', op:.7,
     who:'<b><span class="led"></span>부서 진행</b><i>13:36 기준</i>' },
-  { key:'chief',   x:100, y:19,  w:241, h:118, icon:'🎯', name:'지휘실',     badge:'대장', badgeCls:'t-boss', whoCls:'left',
+  { key:'chief',   x:100, y:19,  w:241, h:118, icon:'🎯', name:'지휘실',     whoCls:'left',
     who:'<b>수니 대장님</b><i>지시서 확인 중</i>' },
-  { key:'youtube', x:100, y:142, w:118, h:112, icon:'🎬', name:'유툽 담당',   badge:'예약완료', badgeCls:'t-ok',
-    who:'<b><span class="led"></span>콩떡(ㅋ)</b><i>결혼의 참맛 · 6,123뷰</i>' },
-  { key:'romance', x:223, y:142, w:118, h:112, icon:'🌸', name:'로맨스 담당', badge:'인증대기', badgeCls:'t-busy',
-    who:'<b><span class="led"></span>토리</b><i>인생2막 · 11편 공개</i>' },
-  { key:'blog',    x:100, y:259, w:118, h:112, icon:'📝', name:'블로그 담당', badge:'인계 완료', badgeCls:'t-ok',
-    who:'<b><span class="led"></span>루루</b><i>요양백과 · 8번 인계</i>' },
-  { key:'store',   x:223, y:259, w:118, h:112, icon:'🛒', name:'스토어 담당', badge:'완성', badgeCls:'t-easy',
-    who:'<b><span class="led"></span>장원혁</b><i>학습실 · 워크북 완성</i>' },
+  { key:'youtube', x:100, y:142, w:118, h:112, icon:'🎬', name:'유툽 담당',   
+    who:'<b><span class="led"></span>콩떡(ㅋ)</b><i>예약 완료 · 6,123뷰</i>' },
+  { key:'romance', x:223, y:142, w:118, h:112, icon:'🌸', name:'로맨스 담당', 
+    who:'<b><span class="led"></span>토리</b><i>인증 대기 · 11편 공개</i>' },
+  { key:'blog',    x:100, y:259, w:118, h:112, icon:'📝', name:'블로그 담당', 
+    who:'<b><span class="led"></span>루루</b><i>인계 완료 · 8번 글</i>' },
+  { key:'store',   x:223, y:259, w:118, h:112, icon:'🛒', name:'스토어 담당', 
+    who:'<b><span class="led"></span>장원혁</b><i>완성 · 워크북 15장</i>' },
   { key:'lounge',  x:100, y:376, w:241, h:85,  icon:'☕', name:'라운지' }
 ];
 
@@ -1058,7 +1058,6 @@ planBox.insertAdjacentHTML('beforeend', ROOMS.map(function(r){
   return '<button class="hot" data-room="' + r.key + '" aria-label="' + r.name + ' 열기" style="' +
     'left:' + pct(r.x, 360) + ';top:' + pct(r.y, 480) + ';width:' + pct(r.w, 360) + ';height:' + pct(r.h, 480) + '">' +
     '<span class="zp">' + r.icon + ' ' + r.name + '</span>' +
-    (r.badge ? '<span class="badge ' + r.badgeCls + '">' + r.badge + '</span>' : '') +
     (r.who ? '<span class="who' + (r.whoCls ? ' ' + r.whoCls : '') + '">' + r.who + '</span>' : '') +
   '</button>';
 }).join(''));
