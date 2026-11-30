@@ -186,9 +186,9 @@
     font-size:10.5px;font-weight:800;letter-spacing:-.2px;
     box-shadow:0 3px 0 rgba(20,90,50,.35), inset 0 1px 0 rgba(255,255,255,.6);
   }
-  .office-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .office-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
   .desk-card{
-    position:relative;width:100%;text-align:left;cursor:pointer;font-family:inherit;
+    position:relative;width:100%;text-align:left;cursor:pointer;font-family:inherit;overflow:visible;
     background:linear-gradient(170deg,#FFFDF7 0%,#FBF3E4 52%,#F4E7D2 100%);
     border:1px solid #EBDCC3;border-radius:20px;padding:9px 9px 10px;
     box-shadow:0 7px 0 #E7D8BE, 0 13px 22px rgba(122,78,36,.18), inset 0 2px 0 rgba(255,255,255,.95);
@@ -644,6 +644,13 @@
       <div class="dash-cap"><span id="clockChip">18:05</span> 기준 · 항목에서 자동 계산</div>
     </div>
 
+    <div class="office-head">
+      <b>🏢 입체 비서실 · 지금 상태</b>
+      <span class="office-live" id="officeLive">🟢 4명 가동</span>
+    </div>
+    <div class="office" id="officeBox"></div>
+    <a class="jump" href="#listTop">발행 목록 <span id="jumpCount">31</span>건 보기 ↓</a>
+
     <div class="list-head" id="listTop">
       <b id="listTitle">📋 발행 목록</b>
       <span id="listCount">0건</span>
@@ -651,13 +658,6 @@
     <div class="filter-note" id="filterNote"></div>
 
     <div id="itemList"></div>
-
-    <div class="office-head">
-      <b>🏢 입체 비서실 · 지금 상태</b>
-      <span class="office-live" id="officeLive">🟢 4명 가동</span>
-    </div>
-    <div class="office" id="officeBox"></div>
-    <a class="jump" href="#listTop">발행 목록 <span id="jumpCount">31</span>건 보기 ↓</a>
 
     <section class="chat" aria-label="피클 대화와 교차검수">
       <div class="chat-head">
