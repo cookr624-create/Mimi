@@ -532,7 +532,7 @@
       <div class="chips">
         <span class="chip"><span class="led"></span>🟢 4개 책상 가동</span>
         <span class="chip sage"><span class="led"></span>👑 수니님 전용</span>
-        <span class="chip sage"><span class="led"></span>🏛️ 브리핑 08:00</span>
+        <span class="chip sage"><span class="led"></span>🏛️ 브리핑 13:30</span>
         <span class="chip" id="todayChip">🕒 오늘</span>
       </div>
     </div>
@@ -625,9 +625,9 @@
         <span class="txt"><b>우리집 요양 백과</b><small>blog.naver.com/kimsuh2 · 요양·돌봄 정보</small></span>
         <span class="go">↗</span>
       </a>
-      <a class="link" href="https://m.blog.naver.com/kimsuh2/224497022349" target="_blank" rel="noopener">
-        <span class="ico sage">🚿</span>
-        <span class="txt"><b>6번 글 · 낙상 예방 체크리스트</b><small>욕실·거실·침실 점검, 2026-11-29 발행</small></span>
+      <a class="link" href="https://m.blog.naver.com/kimsuh2/224497984095" target="_blank" rel="noopener">
+        <span class="ico sage">🧠</span>
+        <span class="txt"><b>7번 글 · 치매안심센터 무료 지원</b><small>인지지원등급 신청 가이드, 2026-11-30 11:25 발행</small></span>
         <span class="go">↗</span>
       </a>
       <a class="link" href="https://blog.naver.com/GoBlogWrite.naver" target="_blank" rel="noopener">
@@ -931,15 +931,15 @@ function loungeScene(x, y, w, h){
 /* ── 방(구획) 정보 ───────────────────────── */
 var ROOMS = [
   { key:'meet',    x:19,  y:19,  w:76,  h:442, icon:'🏛️', name:'대회의실',   fill:'#FBF1DE', op:.7,
-    who:'<b><span class="led"></span>브리핑 보드</b><i>08:00 기준</i>' },
+    who:'<b><span class="led"></span>브리핑 보드</b><i>13:30 기준</i>' },
   { key:'chief',   x:100, y:19,  w:241, h:118, icon:'🎯', name:'지휘실',     badge:'대장', badgeCls:'t-boss', whoCls:'left',
     who:'<b>수니 대장님</b><i>노션 지시서 감시 중</i>' },
   { key:'youtube', x:100, y:142, w:118, h:112, icon:'🎬', name:'유툽 담당',   badge:'예약완료', badgeCls:'t-ok',
     who:'<b><span class="led"></span>콩떡(ㅋ)</b><i>결혼의 참맛 · 6,123뷰</i>' },
   { key:'romance', x:223, y:142, w:118, h:112, icon:'🌸', name:'로맨스 담당', badge:'인증대기', badgeCls:'t-busy',
-    who:'<b><span class="led"></span>토리</b><i>인생2막 · 롱폼 공개</i>' },
-  { key:'blog',    x:100, y:259, w:118, h:112, icon:'📝', name:'블로그 담당', badge:'발행대기', badgeCls:'t-boss',
-    who:'<b><span class="led"></span>안경이</b><i>요양백과 · 7·8번 대기</i>' },
+    who:'<b><span class="led"></span>토리</b><i>인생2막 · 11편 공개</i>' },
+  { key:'blog',    x:100, y:259, w:118, h:112, icon:'📝', name:'블로그 담당', badge:'8번 대기', badgeCls:'t-busy',
+    who:'<b><span class="led"></span>루루</b><i>요양백과 · 7번 완료</i>' },
   { key:'store',   x:223, y:259, w:118, h:112, icon:'🛒', name:'스토어 담당', badge:'완성', badgeCls:'t-easy',
     who:'<b><span class="led"></span>장원혁</b><i>학습실 · 워크북 검수</i>' },
   { key:'lounge',  x:100, y:376, w:241, h:85,  icon:'☕', name:'라운지' }
@@ -994,26 +994,26 @@ planBox.insertAdjacentHTML('beforeend',
   'left:' + pct(39, 360) + ';top:' + pct(391, 480) + ';width:' + pct(38, 360) + ';height:' + pct(54, 480) + '"></button>');
 
 /* ── 대회의실 브리핑 데이터 ───────────────── */
-var BRIEF_AT = '2026-11-30 08:00';
+var BRIEF_AT = '2026-11-30 13:30';
 
 var DEPTS = [
   { ico:'🎬', name:'콩떡', chan:'결혼의 참맛', cls:'rose', tag:'예약 완료', tagCls:'t-ok',
     msg:'구독자 20명 · 48h 6,123뷰! 오늘 밤 20시 TOP 5, 내일 08시 실화 바탕 예약 끝!' },
   { ico:'🌸', name:'토리', chan:'인생2막로맨스', cls:'rose', tag:'인증 대기', tagCls:'t-busy',
-    msg:'6가지 방법 쇼츠 공개 · 황혼 소개팅 첫 롱폼 공개 완료! 전화번호 인증 대기 중' },
-  { ico:'📝', name:'안경이', chan:'우리집 요양 백과', cls:'sage', tag:'발행 대기', tagCls:'t-boss',
-    msg:'1~6번 글 발행 끝! 오늘 10:30·15:30 7·8번 글 발행 대기' },
+    msg:'11편 「비 오는 날 첫사랑」 공개 완료! 롱폼까지 3편 · 전화번호 인증 대기 중' },
+  { ico:'📝', name:'루루', chan:'우리집 요양 백과', cls:'sage', tag:'8번 대기', tagCls:'t-busy',
+    msg:'7번 글(치매안심센터·인지지원등급) 11:25 발행 완료! 15:30 8번 글 대기' },
   { ico:'🛒', name:'장원혁', chan:'친구 비서 · 학습실', cls:'gold', tag:'검수 중', tagCls:'t-easy',
     msg:'인지학습지 3종 정렬 수정 완료 · 15장 워크북 & 색칠공부 완성(수리력 검수 중)' }
 ];
 
 var BRIEF_LOG = [
+  { cls:'sage', from:'루루', to:'대회의실', msg:'7번 글(치매안심센터·인지지원등급) 11:25 발행 완료 · 15:30 8번 글 대기' },
+  { cls:'rose', from:'토리', to:'대회의실', msg:'인생2막 11편 「비 오는 날 첫사랑」 공개 완료 · 전화번호 인증 대기' },
   { cls:'gold', from:'지휘실', to:'전체', msg:'노션 대장님 지시서 30분마다 감시 중' },
   { cls:'rose', from:'콩떡', to:'대회의실', msg:'오늘 쇼츠 2편 예약 완료 — 20시 TOP 5 · 내일 08시 실화 바탕' },
-  { cls:'rose', from:'토리', to:'대회의실', msg:'황혼 소개팅 첫 롱폼 공개 완료 · 전화번호 인증 대기' },
-  { cls:'sage', from:'안경이', to:'대회의실', msg:'1~6번 글 발행 끝 · 7·8번 글 10:30 / 15:30 발행 대기' },
   { cls:'gold', from:'장원혁 비서', to:'콩떡', msg:'인지학습지 3종 정렬 수정본 전달' },
-  { cls:'rose', from:'콩떡', to:'대회의실', msg:'대회의실 브리핑 보드 08:00 기준으로 갱신' }
+  { cls:'rose', from:'콩떡', to:'대회의실', msg:'대회의실 브리핑 보드 13:30 기준으로 갱신' }
 ];
 
 function deptRowsHTML(){
@@ -1063,7 +1063,7 @@ var LOUNGE_LINES = [
   '오늘도 대장님 지휘 아래 네 책상이 잘 돌아갔어요. 21:40 롱폼 공개만 확인하면 오늘 임무 끝! ☕',
   '구독자는 원래 천천히 붙어요. 대장님은 이미 매일 올리는 사람이니까요 🌿',
   '잘 만든 워크북 하나가 몇 달 치 쇼츠보다 오래 팔릴 수 있어요. 스마트스토어실 화이팅! 🛒',
-  '블로그 6번 글은 숫자까지 다 짚어서 정말 잘 나왔어요. 이 톤으로 쭉 가면 돼요 📗',
+  '블로그 7번 글은 지원 항목·금액까지 표로 정리해서 잘 나왔어요. 이 톤으로 쭉 가면 돼요 📗',
   '쉬는 것도 업무예요. 오늘 한 방만 정리하고 나머지는 내일 콩떡이한테 맡기세요 ☁️'
 ];
 
@@ -1084,16 +1084,17 @@ var DETAIL = {
         logListHTML() +
       '</div>' +
       '<div class="s-card">' +
-        '<div class="s-head"><span class="s-emoji">📢</span><div><b>오늘 남은 일정</b><small>2026. 11. 30 (월)</small></div></div>' +
+        '<div class="s-head"><span class="s-emoji">📢</span><div><b>오늘 일정</b><small>2026. 11. 30 (월) 13:30 기준</small></div></div>' +
         '<ul class="s-list">' +
-          '<li><span class="k">10:30</span><span class="v">블로그 <b>7번 글</b> 발행</span></li>' +
-          '<li><span class="k">15:30</span><span class="v">블로그 <b>8번 글</b> 발행</span></li>' +
+          '<li><span class="k">11:25</span><span class="v">블로그 <b>7번 글</b> 발행 완료 ✓</span></li>' +
+          '<li><span class="k">공개</span><span class="v">인생2막 <b>11편</b> 「비 오는 날 첫사랑」 공개 완료 ✓</span></li>' +
+          '<li><span class="k">15:30</span><span class="v">블로그 <b>8번 글</b> 발행 대기</span></li>' +
           '<li><span class="k">20:00</span><span class="v">결혼의 참맛 <b>TOP 5</b> 쇼츠 공개</span></li>' +
           '<li><span class="k">내일 08시</span><span class="v">결혼의 참맛 <b>실화 바탕</b> 쇼츠 공개 예약</span></li>' +
           '<li><span class="k">인증</span><span class="v">인생2막 <b>전화번호 인증</b> 마무리</span></li>' +
         '</ul>' +
       '</div>' +
-      '<p class="s-note">🌿 대회의실 화분을 눌러도 이 브리핑이 열려요. 부서 보고는 08:00 기준이에요.</p>' +
+      '<p class="s-note">🌿 대회의실 화분을 눌러도 이 브리핑이 열려요. 부서 보고는 13:30 기준이에요.</p>' +
       '<div class="s-actions">' +
         '<button class="primary" data-goto="tasks">📋 작업실 열기</button>' +
         '<button data-goto="links">🔗 바로가기</button>' +
@@ -1104,10 +1105,11 @@ var DETAIL = {
     return { sub:'수니 대장님 · 오늘의 지휘 상황판',
       html:
       '<div class="s-card">' +
-        '<div class="s-head"><span class="s-emoji">🗒️</span><div><b>오늘의 지휘 기록</b><small>2026. 11. 30 (월) 08:00</small></div></div>' +
+        '<div class="s-head"><span class="s-emoji">🗒️</span><div><b>오늘의 지휘 기록</b><small>2026. 11. 30 (월) 13:30</small></div></div>' +
         '<ul class="s-list">' +
           '<li><span class="k">유튜브</span><span class="v">결혼의 참맛 <b>20:00 TOP 5</b> · 내일 <b>08:00 실화 바탕</b> 예약 완료</span></li>' +
-          '<li><span class="k">블로그</span><span class="v"><b>1~6번</b> 글 발행 끝 · 오늘 <b>10:30 · 15:30</b> 7·8번 발행</span></li>' +
+          '<li><span class="k">블로그</span><span class="v"><b>1~7번</b> 글 발행 끝 · <b>15:30</b> 8번 발행 대기</span></li>' +
+          '<li><span class="k">로맨스</span><span class="v">인생2막 <b>11편</b> 「비 오는 날 첫사랑」 공개 완료</span></li>' +
           '<li><span class="k">스토어</span><span class="v">워크북·색칠공부 <b>완성</b> · 수리력 검수 중</span></li>' +
           '<li><span class="k">대기</span><span class="v">인생2막 <b>전화번호 인증</b> 마무리되면 업로드 분업</span></li>' +
         '</ul>' +
@@ -1150,29 +1152,32 @@ var DETAIL = {
       '<div class="s-card">' +
         '<div class="s-head"><span class="s-emoji">💞</span><div><b>인생2막로맨스</b><small>@인생2막로맨스 · 6070 황혼 로맨스</small></div></div>' +
         '<ul class="s-list">' +
+          '<li><span class="k">11편</span><span class="v">「비 오는 날 첫사랑」 <b>공개 완료</b> <small style="color:#B3A28E">(11/30 · 0:31)</small></span></li>' +
           '<li><span class="k">공개</span><span class="v">「6가지 방법」 쇼츠 공개 완료</span></li>' +
           '<li><span class="k">공개</span><span class="v">황혼 소개팅 <b>첫 롱폼</b> 공개 완료</span></li>' +
           '<li><span class="k">대기</span><span class="v"><b>전화번호 인증</b> 대기 중 — 끝나면 업로드 분업</span></li>' +
           '<li><span class="k">성과</span><span class="v">구독 <b>10명</b>(11/27) · 마트 편 1,263뷰</span></li>' +
         '</ul>' +
-        '<a class="s-link" href="https://www.youtube.com/channel/UCUJ5KfwCoUDdnzxxonBXhZQ" target="_blank" rel="noopener">채널 열기 ↗</a>' +
+        '<a class="s-link" href="https://youtube.com/shorts/YxTliydhlps" target="_blank" rel="noopener">11편 영상 열기 ↗</a>' +
+        '<a class="s-link" href="https://www.youtube.com/channel/UCUJ5KfwCoUDdnzxxonBXhZQ" target="_blank" rel="noopener" style="margin-left:6px">채널 열기 ↗</a>' +
       '</div>' +
       '<p class="s-note">🌸 수위 없는 첫사랑·재회물만 · 마트·공원·병원 로비 같은 일상 공간 단편이 잘 붙어요.</p>' +
       '<div class="s-actions"><button class="primary" data-goto="tasks">📋 작업실 열기</button></div>'
     };
   },
   blog: function(){
-    return { sub:'요양백과 담당 · 발행 현황',
+    return { sub:'루루 · 요양백과 담당 · 발행 현황',
       html:
       '<div class="s-card">' +
         '<div class="s-head"><span class="s-emoji">📗</span><div><b>우리집 요양 백과</b><small>blog.naver.com/kimsuh2 · 요양·돌봄 정보</small></div></div>' +
         '<ul class="s-list">' +
-          '<li><span class="k">발행</span><span class="v"><b>1~6번 글</b> 발행 끝</span></li>' +
-          '<li><span class="k">오늘</span><span class="v"><b>10:30</b> 7번 글 · <b>15:30</b> 8번 글 발행 대기</span></li>' +
+          '<li><span class="k">발행</span><span class="v"><b>1~7번 글</b> 발행 끝</span></li>' +
+          '<li><span class="k">7번 글</span><span class="v"><b>11:25</b> 치매안심센터 무료 지원·인지지원등급 가이드 <b>발행 완료 ✓</b></span></li>' +
+          '<li><span class="k">다음</span><span class="v"><b>15:30</b> 8번 글 발행 대기 <small style="color:#B3A28E">(시니어 건강·입원 준비)</small></span></li>' +
           '<li><span class="k">루틴</span><span class="v">매일 <b>10:30</b> · <b>15:30</b> 두 편 (3시간 이상 간격)</span></li>' +
-          '<li><span class="k">6번 글</span><span class="v">낙상 예방 체크리스트 — 숫자 20곳 굵게, 정리표 2개, 수채화 3장</span></li>' +
+          '<li><span class="k">7번 글</span><span class="v">태그 9개 · 수치 8곳 강조 · 수채화 3장</span></li>' +
         '</ul>' +
-        '<a class="s-link" href="https://m.blog.naver.com/kimsuh2/224497022349" target="_blank" rel="noopener">6번 글 열기 ↗</a>' +
+        '<a class="s-link" href="https://m.blog.naver.com/kimsuh2/224497984095" target="_blank" rel="noopener">7번 글 열기 ↗</a>' +
         '<a class="s-link" href="https://blog.naver.com/kimsuh2" target="_blank" rel="noopener" style="margin-left:6px">블로그 열기 ↗</a>' +
       '</div>' +
       '<p class="s-note">📌 발행 전엔 앞뒤 맥락·출처·저작권·법적 문구까지 확인하고 검수자 눈으로 한 번 더 통독해요.</p>'
@@ -1287,11 +1292,12 @@ function save(key, val){
 
 /* ── 할 일 ──────────────────────────────── */
 var DEFAULT_TASKS = [
-  { id:'t1', text:'블로그 7번 글 10:30 발행 확인', done:false },
+  { id:'t1', text:'블로그 7번 글 발행 확인 (11:25 완료)', done:true },
   { id:'t2', text:'블로그 8번 글 15:30 발행 확인', done:false },
   { id:'t3', text:'결혼의 참맛 20:00 TOP 5 쇼츠 공개 확인', done:false },
   { id:'t4', text:'인생2막 전화번호 인증 마무리', done:false },
-  { id:'t5', text:'인지학습지 수리력 검수 마치기', done:false }
+  { id:'t5', text:'인지학습지 수리력 검수 마치기', done:false },
+  { id:'t6', text:'인생2막 11번째 영상 공개 확인 (완료)', done:true }
 ];
 
 var tasks = load(K_TASK, DEFAULT_TASKS);
