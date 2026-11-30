@@ -1432,6 +1432,8 @@ function renderList(){
   var list = visibleItems();
   document.getElementById('listTitle').textContent = state.mode === 'todo' ? '👑 대표 할 일' : '📋 발행 목록';
   document.getElementById('listCount').textContent = list.length + '건';
+  var jc = document.getElementById('jumpCount');
+  if(jc) jc.textContent = list.length;
 
   var bits = [];
   if(state.mode === 'todo') bits.push('👑 승인대기만');
