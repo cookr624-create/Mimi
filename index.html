@@ -210,7 +210,7 @@
   .dc-scene{display:block;margin:0 -2px}
   .dc-scene svg{display:block;width:100%;height:auto}
   .dc-bubble{
-    position:relative;margin:2px 1px 0;background:#FFF;border:1px solid #EFE6D6;border-radius:12px;
+    position:relative;margin:5px 1px 0;background:#FFF;border:1px solid #EFE6D6;border-radius:12px;
     padding:7px 8px;font-size:10.5px;font-weight:800;color:#5A4632;line-height:1.42;letter-spacing:-.35px;
     word-break:keep-all;text-align:left;
     box-shadow:0 3px 0 rgba(206,186,152,.35), 0 6px 10px rgba(122,78,36,.09);
@@ -1209,12 +1209,12 @@ var ICON = {
     '</svg>';
   },
   review: function(){
-    var a = grad([[0,'#CDE7FF'],[1,'#77B2F0']]);
+    var a = grad([[0,'#D6ECFF'],[1,'#7DB6F2']]);
     return '<svg viewBox="0 0 32 32">' +
-      '<rect x="17" y="18" width="13" height="7" rx="3.5" transform="rotate(45 23 21)" fill="#2F5C97"/>' +
-      '<circle cx="13.5" cy="12.5" r="9" fill="'+a+'" stroke="#3B78D8" stroke-width="2.6"/>' +
-      '<circle cx="13.5" cy="12.5" r="5.4" fill="#F2F9FF" opacity=".95"/>' +
-      '<path d="M9 8.6 a6 6 0 0 1 3.4-1.9" stroke="#FFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '<rect x="18" y="20" width="13" height="6.4" rx="3.2" transform="rotate(45 24.5 23)" fill="#2F5C97"/>' +
+      '<circle cx="13" cy="12" r="9.4" fill="'+a+'" stroke="#3B78D8" stroke-width="2.8"/>' +
+      '<circle cx="13" cy="12" r="5.6" fill="#F4FAFF" opacity=".97"/>' +
+      '<path d="M8.4 8 a6.4 6.4 0 0 1 3.6-2" stroke="#FFF" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
     '</svg>';
   },
   pending: function(){
@@ -1237,13 +1237,14 @@ var ICON = {
     '</svg>';
   },
   published: function(){
-    var a = grad([[0,'#FFB27A'],[1,'#E2542F']]);
     return '<svg viewBox="0 0 32 32">' +
-      '<path d="M16 3 c6 3 8 8 8 13 l-4 4 h-8 l-4-4 c0-5 2-10 8-13 z" fill="#F6F2EA" stroke="#C9BFB0" stroke-width=".8"/>' +
-      '<path d="M16 3 c4 2 6.6 6 7.4 10.4 L16 10 z" fill="'+a+'" opacity=".95"/>' +
-      '<circle cx="16" cy="12.5" r="3.1" fill="#9BD3F5" stroke="#5FA6CE" stroke-width="1"/>' +
-      '<path d="M12 21 l-3 6 5-2 2 4 2-4 5 2 -3-6z" fill="#FFC861"/>' +
-      '<path d="M13.5 25 q2.5 4 5 0" stroke="#FF7A3D" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M16 2 c6.6 4.6 8.6 10 8.6 15 l-3.4 4.6 h-10.4 L7.4 17 C7.4 12 9.4 6.6 16 2 z" fill="#F8F4EC" stroke="#C9BFB0" stroke-width=".9"/>' +
+      '<path d="M16 2 c4.8 3.3 7.2 7.8 8.1 11.9 L16 10.4 z" fill="#E2493F" opacity=".92"/>' +
+      '<circle cx="16" cy="13.6" r="3.2" fill="#A9DCF7" stroke="#5FA6CE" stroke-width="1"/>' +
+      '<path d="M7.5 16.6 L4 23.4 l5.7-2.3 z" fill="#E2493F"/>' +
+      '<path d="M24.5 16.6 L28 23.4 l-5.7-2.3 z" fill="#E2493F"/>' +
+      '<path d="M13.3 23.8 Q16 31.6 18.7 23.8 Z" fill="#FFC24B"/>' +
+      '<path d="M14.6 24.6 Q16 27.6 17.4 24.6 Z" fill="#FF8A3D"/>' +
     '</svg>';
   },
   marriage: function(){
@@ -1477,53 +1478,53 @@ var TEAM = [
 ];
 
 function sceneSVG(p){
-  var skin  = grad([[0,'#FFEBD6'],[1,'#F3C69A']]);
+  var skin  = grad([[0,'#FFEBD6'],[1,'#F0BE8E']]);
   var shirt = grad([[0,p.shirt[0]],[1,p.shirt[1]]]);
   var hair  = grad([[0,p.hair[0]],[1,p.hair[1]]]);
-  var dTop  = grad([[0,'#FFE9C6'],[1,'#E0B077']]);
-  var dR    = grad([[0,'#C48E59'],[1,'#A56F3D']]);
-  var dL    = grad([[0,'#DAA871'],[1,'#C08B55']]);
-  var s = '<svg class="scene" viewBox="0 0 200 142" aria-hidden="true">';
-  s += '<ellipse cx="100" cy="121" rx="82" ry="15" fill="#E1D1B6" opacity=".55"/>';
-  s += '<ellipse cx="100" cy="121" rx="58" ry="9" fill="#D6C3A3" opacity=".5"/>';
-  /* 책상 뒤 화분 */
-  s += '<g><path d="M33 106 q-7-12-1-20 q6 8 4 20" fill="#8FC08A"/><path d="M34 106 q7-14 15-11 q-4 9-13 13" fill="#A8D2A1"/><path d="M26 106 h16 l-2.5 9 h-11 z" fill="#C08050"/><rect x="24.5" y="104.5" width="19" height="3.5" rx="1.75" fill="#D79A66"/></g>';
+  var dTop  = grad([[0,'#F8D3A0'],[1,'#D99A58']]);
+  var dR    = grad([[0,'#B2743D'],[1,'#8E5628']]);
+  var dL    = grad([[0,'#CE9256'],[1,'#AC6F35']]);
+  var s = '<svg class="scene" viewBox="0 0 200 136" aria-hidden="true">';
+  s += '<ellipse cx="100" cy="117" rx="82" ry="14" fill="#DCC8A9" opacity=".55"/>';
+  s += '<ellipse cx="100" cy="117" rx="56" ry="8" fill="#CFB894" opacity=".45"/>';
+  s += '<ellipse cx="100" cy="58" rx="46" ry="40" fill="#FFF8E6" opacity=".55"/>';
+  /* 화분 */
+  s += '<g><path d="M33 104 q-7-12-1-20 q6 8 4 20" fill="#7FB877"/><path d="M34 104 q7-14 15-11 q-4 9-13 13" fill="#9CCB93"/><path d="M26 104 h16 l-2.5 10 h-11 z" fill="#C9855B"/><rect x="24.5" y="102.5" width="19" height="3.5" rx="1.75" fill="#DE9F6C"/></g>';
   /* 의자 */
-  s += '<rect x="85" y="72" width="30" height="30" rx="13" fill="#C4B199" opacity=".55"/>';
-  /* 긴 머리 */
-  if(p.long) s += '<rect x="75" y="36" width="11" height="42" rx="5.5" fill="'+hair+'"/><rect x="114" y="36" width="11" height="42" rx="5.5" fill="'+hair+'"/>';
+  s += '<rect x="84" y="70" width="32" height="32" rx="14" fill="#B9A489" opacity=".5"/>';
+  if(p.long) s += '<rect x="75" y="33" width="11" height="44" rx="5.5" fill="'+hair+'"/><rect x="114" y="33" width="11" height="44" rx="5.5" fill="'+hair+'"/>';
   /* 몸통 */
-  s += '<rect x="81" y="56" width="38" height="50" rx="15" fill="'+shirt+'"/>';
-  s += '<rect x="84" y="58" width="12" height="30" rx="6" fill="#FFF" opacity=".22"/>';
+  s += '<rect x="80" y="54" width="40" height="52" rx="16" fill="'+shirt+'"/>';
+  s += '<rect x="83" y="56" width="12" height="32" rx="6" fill="#FFF" opacity=".26"/>';
   /* 팔 */
-  s += '<rect x="72" y="70" width="13" height="23" rx="6.5" fill="'+shirt+'"/>';
-  s += '<rect x="115" y="70" width="13" height="23" rx="6.5" fill="'+shirt+'"/>';
-  s += '<circle cx="78.5" cy="94" r="6" fill="'+skin+'"/>';
-  s += '<circle cx="121.5" cy="94" r="6" fill="'+skin+'"/>';
+  s += '<rect x="70" y="68" width="14" height="26" rx="7" fill="'+shirt+'"/>';
+  s += '<rect x="116" y="68" width="14" height="26" rx="7" fill="'+shirt+'"/>';
+  s += '<circle cx="77" cy="95" r="6.2" fill="'+skin+'"/>';
+  s += '<circle cx="123" cy="95" r="6.2" fill="'+skin+'"/>';
   /* 머리 */
-  s += '<circle cx="100" cy="37" r="20.5" fill="'+hair+'"/>';
-  s += '<circle cx="100" cy="41" r="17" fill="'+skin+'"/>';
-  s += '<circle cx="100" cy="30" r="16" fill="#FFF" opacity=".12"/>';
-  s += '<circle cx="93.5" cy="42" r="1.9" fill="#3A2A1C"/><circle cx="106.5" cy="42" r="1.9" fill="#3A2A1C"/>';
-  s += '<path d="M95 49 q5 4.6 10 0" stroke="#C4805A" stroke-width="1.7" fill="none" stroke-linecap="round"/>';
-  s += '<circle cx="87.5" cy="47" r="2.8" fill="#FFB3A0" opacity=".5"/><circle cx="112.5" cy="47" r="2.8" fill="#FFB3A0" opacity=".5"/>';
-  if(p.acc === 'crown') s += '<path d="M88 19 L90 9 L95.5 14 L100 6.5 L104.5 14 L110 9 L112 19 Z" fill="#FFD34D" stroke="#DE9E14" stroke-width="1.1"/><circle cx="100" cy="12" r="1.6" fill="#E2493F"/>';
-  if(p.acc === 'bun') s += '<circle cx="100" cy="16" r="7.5" fill="'+hair+'"/><path d="M96 12 q4-3 8 0" stroke="#FFF" stroke-width="1.2" fill="none" opacity=".35"/>';
-  if(p.acc === 'glasses') s += '<g stroke="#4A3A2A" stroke-width="1.3" fill="none"><circle cx="93.5" cy="42" r="5.2"/><circle cx="106.5" cy="42" r="5.2"/><path d="M98.7 42 h2.6"/></g>';
+  s += '<circle cx="100" cy="33" r="21" fill="'+hair+'"/>';
+  s += '<circle cx="100" cy="37" r="17.5" fill="'+skin+'"/>';
+  s += '<circle cx="95" cy="27" r="10" fill="#FFF" opacity=".13"/>';
+  s += '<circle cx="93.4" cy="38" r="2" fill="#3A2A1C"/><circle cx="106.6" cy="38" r="2" fill="#3A2A1C"/>';
+  s += '<path d="M95 45 q5 4.8 10 0" stroke="#C4805A" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+  s += '<circle cx="87.4" cy="43" r="3" fill="#FFB3A0" opacity=".55"/><circle cx="112.6" cy="43" r="3" fill="#FFB3A0" opacity=".55"/>';
+  if(p.acc === 'crown') s += '<path d="M88 15 L90 4.5 L95.5 10 L100 2 L104.5 10 L110 4.5 L112 15 Z" fill="#FFD34D" stroke="#DB9A10" stroke-width="1.1"/><circle cx="100" cy="7.5" r="1.7" fill="#E2493F"/>';
+  if(p.acc === 'bun') s += '<circle cx="100" cy="12" r="7.5" fill="'+hair+'"/><path d="M96 8.5 q4-3 8 0" stroke="#FFF" stroke-width="1.2" fill="none" opacity=".35"/>';
+  if(p.acc === 'glasses') s += '<g stroke="#4A3A2A" stroke-width="1.3" fill="none"><circle cx="93.4" cy="38" r="5.3"/><circle cx="106.6" cy="38" r="5.3"/><path d="M98.7 38 h2.6"/></g>';
   /* 책상 */
-  s += '<polygon points="100,70 168,95 100,120 32,95" fill="'+dTop+'"/>';
-  s += '<polygon points="100,120 168,95 168,109 100,134" fill="'+dR+'"/>';
-  s += '<polygon points="32,95 100,120 100,134 32,109" fill="'+dL+'"/>';
-  s += '<polygon points="100,76 152,95 100,114 48,95" fill="#FFF" opacity=".28"/>';
-  s += '<path d="M100 70 L168 95" stroke="#FFF" stroke-width="2" opacity=".5" stroke-linecap="round"/>';
-  s += '<path d="M100 70 L32 95" stroke="#FFF" stroke-width="2" opacity=".45" stroke-linecap="round"/>';
-  s += '<path d="M100 70 L100 120" stroke="#C89A66" stroke-width=".8" opacity=".35"/>';
+  s += '<polygon points="100,76 168,99 100,122 32,99" fill="'+dTop+'"/>';
+  s += '<polygon points="100,122 168,99 168,111 100,134" fill="'+dR+'"/>';
+  s += '<polygon points="32,99 100,122 100,134 32,111" fill="'+dL+'"/>';
+  s += '<polygon points="100,82 152,99 100,116 48,99" fill="#FFF" opacity=".14"/>';
+  s += '<path d="M100 76 L168 99" stroke="#FFE7C4" stroke-width="2" opacity=".75" stroke-linecap="round"/>';
+  s += '<path d="M100 76 L32 99" stroke="#FFE7C4" stroke-width="2" opacity=".65" stroke-linecap="round"/>';
   /* 서류 */
-  s += '<g><polygon points="60,98 82,106 72,110 50,102" fill="#FFFDF7" stroke="#E6D8C1" stroke-width=".8"/><polygon points="63,93 85,101 83,103 61,95" fill="#FFF" opacity=".92"/><path d="M66 96 L80 101" stroke="#DCCDB6" stroke-width="1"/></g>';
+  s += '<g><polygon points="58,100 80,108 70,112 48,104" fill="#FFFDF7" stroke="#E6D8C1" stroke-width=".8"/><polygon points="61,95 83,103 81,105 59,97" fill="#FFF" opacity=".95"/><path d="M64 98 L79 104" stroke="#DDCEB7" stroke-width="1"/><path d="M64 102 L79 108" stroke="#DDCEB7" stroke-width="1"/></g>';
   /* 머그 */
-  s += '<g><rect x="120" y="86" width="15" height="15" rx="4.5" fill="#FFF" stroke="#E2D4BE" stroke-width=".8"/><ellipse cx="127.5" cy="86.5" rx="7.5" ry="3" fill="#F4E9D8"/><ellipse cx="127.5" cy="86" rx="4.5" ry="1.6" fill="#C88A55"/><path d="M135.5 90 q6.5 2.5 0 6.5" stroke="#FFF" stroke-width="2.4" fill="none"/></g>';
-  /* 스탠드 불빛 */
-  s += '<g opacity=".55"><ellipse cx="140" cy="74" rx="16" ry="6" fill="#FFF6C8"/><path d="M152 78 L156 60" stroke="#B9926A" stroke-width="2" stroke-linecap="round"/><path d="M150 58 q7 -2 10 5 q-7 3 -10 -5z" fill="#FFD97A" stroke="#D9A94A" stroke-width=".8"/></g>';
+  s += '<g><rect x="124" y="86" width="15" height="15" rx="4.5" fill="#FFF" stroke="#E2D4BE" stroke-width=".8"/><ellipse cx="131.5" cy="86.5" rx="7.5" ry="3" fill="#F4E9D8"/><ellipse cx="131.5" cy="86" rx="4.5" ry="1.6" fill="#B87243"/><path d="M139.5 90 q6.5 2.5 0 6.5" stroke="#FFF" stroke-width="2.4" fill="none"/></g>';
+  /* 책상 앞 버튼·금색 명판 */
+  s += '<rect x="86" y="126" width="28" height="5" rx="2.5" fill="#8A5525" opacity=".8"/>';
+  s += '<rect x="89" y="127" width="22" height="2" rx="1" fill="#FFD98A" opacity=".85"/>';
   s += '</svg>';
   return s;
 }
@@ -1537,11 +1538,17 @@ function officeCard(t){
   '</button>';
 }
 
+function syncDefs(){
+  var defs = document.getElementById('svgDefs');
+  if(defs) defs.innerHTML = '<defs>' + DEFS.join('') + '</defs>';
+}
+
 function renderOffice(){
   var box = document.getElementById('officeBox');
   if(!box) return;
   box.innerHTML = '<div class="office-grid">' + TEAM.map(officeCard).join('') + '</div>';
   document.getElementById('jumpCount').textContent = ITEMS.length;
+  syncDefs();
 }
 
 function renderBoard(){
@@ -1550,8 +1557,7 @@ function renderBoard(){
   renderChanPills();
   renderTiles();
   renderList();
-  var defs = document.getElementById('svgDefs');
-  if(defs) defs.innerHTML = '<defs>' + DEFS.join('') + '</defs>';
+  syncDefs();
 }
 
 Array.prototype.forEach.call(document.querySelectorAll('.seg-btn'), function(b){
