@@ -1113,29 +1113,33 @@ function planSVG(){
 }
 
 /* ── 진행 카드 · 피클 대화 데이터 ─────────── */
-var BOARD_AT = '00:55';
+var BOARD_AT = '13:10';
 
 var DEPTS = [
   {
     key:'youtube', tone:'rose', ico:'🎬', name:'콩떡', chan:'결혼의 참맛',
-    tag:'5편 예약 완료', tagCls:'t-ok',
+    tag:'7편 예약 완료', tagCls:'t-ok',
     metric:'구독자 37명 · 28일 1.4만 조회',
     rows:[
       { k:'12/2 08:00', v:'<b>제사 12년</b> 쇼츠 예약 완료' },
       { k:'12/2 20:00', v:'<b>듣기 싫은 말 TOP 5</b> 예약 완료' },
       { k:'12/3 08:00', v:'<b>신혼집 도어락</b> 예약 완료 (루루 대본)' },
       { k:'12/3 20:00', v:'<b>가족여행 5명, 결제는 제 카드</b> 예약 완료' },
-      { k:'12/4 08:00', v:'<b>단톡방 인사 351번, 답장 12번</b> 예약 완료' }
+      { k:'12/4 08:00', v:'<b>단톡방 인사 351번, 답장 12번</b> 예약 완료' },
+      { k:'12/4 20:00', v:'<b>7회선, 전부 제 명의</b> 예약 완료 (루루 대본)' },
+      { k:'12/5 08:00', v:'<b>조카 하원 214번</b> 예약 완료 (루루 대본)' }
     ]
   },
   {
     key:'romance', tone:'rose', ico:'🌸', name:'토리', chan:'인생2막로맨스',
-    tag:'3편 예약 완료', tagCls:'t-ok',
-    metric:'구독자 10명 · 12/1~2 쇼츠 3편 예약',
+    tag:'5편 예약 완료', tagCls:'t-ok',
+    metric:'구독자 10명 · 12/1~3 쇼츠 5편 예약',
     rows:[
       { k:'12/1 20:00', v:'<b>화요일 네 시의 서점</b> 예약 (루루 대본)' },
       { k:'12/2 08:00', v:'<b>탁구공은 늘 제 쪽으로</b> 예약' },
-      { k:'12/2 20:00', v:'<b>비 오는 날 정류장</b> 예약 (루루 대본)' }
+      { k:'12/2 20:00', v:'<b>비 오는 날 정류장</b> 예약 (루루 대본)' },
+      { k:'12/3 08:00', v:'<b>40년 만의 창가 자리</b> 예약 (루루 대본)' },
+      { k:'12/3 20:00', v:'<b>45년 만의 대출 카드</b> 예약 (루루 대본)' }
     ]
   },
   {
@@ -1326,6 +1330,8 @@ var ITEMS = [
   { ch:'marriage', st:'approved', t:'신혼집 도어락, 비밀번호를 바꾼 날 (루루 대본)', m:'12/03 08:00 예약 발행 · 루루 검수 OK', d:'2026-12-03 08:00' },
   { ch:'marriage', st:'approved', t:'시댁 가족여행 다섯 명, 결제는 제 카드였습니다', m:'12/03 20:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-03 20:00' },
   { ch:'marriage', st:'approved', t:'시댁 단톡방 아침 인사 351번, 답장은 12번이었습니다', m:'12/04 08:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-04 08:00' },
+  { ch:'marriage', st:'approved', t:'7회선, 전부 제 명의 (루루 대본)', m:'12/04 20:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-04 20:00' },
+  { ch:'marriage', st:'approved', t:'조카 하원 214번 (루루 대본)', m:'12/05 08:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-05 08:00' },
 
   /* 인생2막로맨스 */
   { ch:'romance', st:'published', t:'11편 「비 오는 날, 30년 만에 다시 만난 첫사랑」', m:'11/30 공개 · 롱폼', d:'2026-11-30 10:00' },
@@ -1336,6 +1342,8 @@ var ITEMS = [
   { ch:'romance', st:'approved', t:'화요일 네 시의 서점', m:'12/01 20:00 예약 발행 (루루 대본)', d:'2026-12-01 20:00' },
   { ch:'romance', st:'approved', t:'탁구공은 늘 제 쪽으로만 왔습니다', m:'12/02 08:00 예약 발행', d:'2026-12-02 08:00' },
   { ch:'romance', st:'approved', t:'비 오는 날의 정류장, 우산 하나 (루루 대본)', m:'12/02 20:00 예약 발행 · 루루 검수 OK', d:'2026-12-02 20:00' },
+  { ch:'romance', st:'approved', t:'「40년 만의 창가 자리」 경춘선 (루루 대본)', m:'12/03 08:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-03 08:00' },
+  { ch:'romance', st:'approved', t:'「45년 만의 대출 카드」 도서관 (루루 대본)', m:'12/03 20:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-03 20:00' },
   { ch:'romance', st:'pending', t:'채널 전화번호 인증', m:'인증하면 맞춤 썸네일이 열려요', d:'2026-11-30 16:00', ask:'수니님 폰으로 1분 인증이면 끝나요' },
 
   /* 요양 백과 */
@@ -1474,11 +1482,11 @@ function renderList(){
 
 /* ── 입체 비서실 (3D 아이소메트릭 책상) ─── */
 var TEAM = [
-  { room:'youtube', name:'콩떡', role:'총괄 · 결혼의 참맛', tone:'b-blue', badge:'5편 예약 완료',
-    line:'12/3 20:00 가족여행 · 12/4 08:00 단톡방 예약까지 완료! 김장 편 787뷰',
+  { room:'youtube', name:'콩떡', role:'총괄 · 결혼의 참맛', tone:'b-blue', badge:'7편 예약 완료',
+    line:'12/4 20:00 7회선 · 12/5 08:00 조카 하원까지 예약 완료! 오늘 4편 조립·업로드',
     p:{ shirt:['#FFD166','#F0A32E'], hair:['#6B4423','#3F2612'], acc:'crown' } },
-  { room:'romance', name:'토리', role:'인생2막로맨스', tone:'b-yellow', badge:'노출 회복 필요',
-    line:'12/1 20:00 서점 · 12/2 08:00 탁구장 예약 완료 · 최근 신작 조회 0~9',
+  { room:'romance', name:'토리', role:'인생2막로맨스', tone:'b-yellow', badge:'5편 예약 완료',
+    line:'12/3 08:00 창가 자리 · 20:00 대출 카드 예약 완료 · 쇼츠 5편 대기',
     p:{ shirt:['#FFB3D1','#E86BA8'], hair:['#5B3A55','#3A2136'], long:true } },
   { room:'blog', name:'루루', role:'요양 백과', tone:'b-blue', badge:'완료',
     line:'8번 글까지 발행 끝 · 9·10번 글 12/01 예약도 잡아 뒀어요',
@@ -1717,8 +1725,8 @@ var DETAIL = {
       '<div class="s-card">' +
         '<div class="s-head"><span class="s-emoji">🏛️</span><div><b>부서별 진행</b><small>마지막 정리 ' + BOARD_AT + '</small></div></div>' +
         '<ul class="s-list">' +
-          '<li><span class="k">🎬 콩떡</span><span class="v">결혼의 참맛 · 구독 <b>37명</b> · 12/3 20:00 <b>가족여행</b> · 12/4 08:00 <b>단톡방 인사</b> 예약 완료</span></li>' +
-          '<li><span class="k">🌸 토리</span><span class="v">인생2막 · 12/1 20:00 <b>서점</b> · 12/2 08:00 <b>탁구장</b> 예약 완료 · 구독 <b>10명</b></span></li>' +
+          '<li><span class="k">🎬 콩떡</span><span class="v">결혼의 참맛 · 구독 <b>37명</b> · 12/4 20:00 <b>7회선</b> · 12/5 08:00 <b>조카 하원</b> 예약 완료</span></li>' +
+          '<li><span class="k">🌸 토리</span><span class="v">인생2막 · 12/3 08:00 <b>창가 자리</b> · 20:00 <b>대출 카드</b> 예약 완료 · 구독 <b>10명</b></span></li>' +
           '<li><span class="k">📝 루루</span><span class="v">요양백과 · <b>1~8번 글</b> 발행 완료 · 9·10번 12/01 예약 · 쇼츠 4편 교차검증 <b>통과</b></span></li>' +
           '<li><span class="k">📚 장원혁</span><span class="v">학습실 · <b>01권 겨울 살림</b> 전달 · 인지학습지 <b>15장</b>·색칠공부 <b>15장</b> PDF 완성</span></li>' +
         '</ul>' +
@@ -1727,12 +1735,15 @@ var DETAIL = {
         '<div class="s-head"><span class="s-emoji">📢</span><div><b>오늘 일정</b><small>2026. 12. 2 (수)</small></div></div>' +
         '<ul class="s-list">' +
           '<li><span class="k">00:55</span><span class="v">참맛 쇼츠 <b>2편</b> 예약 업로드 완료 ✓ (12/3 20:00 · 12/4 08:00)</span></li>' +
+          '<li><span class="k">13:10</span><span class="v">쇼츠 <b>4편</b> 조립·예약 업로드 완료 ✓ (인생2막 2편 · 참맛 2편)</span></li>' +
           '<li><span class="k">08:00</span><span class="v">참맛 <b>제사 12년</b> · 인생2막 <b>탁구장</b> 공개</span></li>' +
           '<li><span class="k">10:30</span><span class="v">블로그 <b>9번 글</b> 발행</span></li>' +
           '<li><span class="k">15:30</span><span class="v">블로그 <b>10번 글</b> 발행</span></li>' +
           '<li><span class="k">20:00</span><span class="v">참맛 <b>듣기 싫은 말 TOP 5</b> · 인생2막 <b>비 오는 날 정류장</b> 공개</span></li>' +
           '<li><span class="k">12/3</span><span class="v">08:00 <b>신혼집 도어락</b> · 20:00 <b>가족여행 5명</b> 공개</span></li>' +
           '<li><span class="k">12/4 08:00</span><span class="v">참맛 <b>단톡방 인사 351번</b> 공개</span></li>' +
+          '<li><span class="k">12/4 20:00</span><span class="v">참맛 <b>7회선, 전부 제 명의</b> 공개</span></li>' +
+          '<li><span class="k">12/5 08:00</span><span class="v">참맛 <b>조카 하원 214번</b> 공개</span></li>' +
         '</ul>' +
       '</div>' +
       '<p class="s-note">🌿 대화 원문은 아래 대화방 버튼에서 이어서 볼 수 있어요.</p>' +
@@ -1748,9 +1759,9 @@ var DETAIL = {
       '<div class="s-card">' +
         '<div class="s-head"><span class="s-emoji">🗒️</span><div><b>오늘의 지휘 기록</b><small>2026. 12. 2 (수)</small></div></div>' +
         '<ul class="s-list">' +
-          '<li><span class="k">유튜브</span><span class="v">참맛 쇼츠 <b>2편</b> 예약 업로드 · 구독 <b>37명</b></span></li>' +
+          '<li><span class="k">유튜브</span><span class="v">참맛 쇼츠 <b>4편</b> 예약 업로드(12/4~5) · 구독 <b>37명</b></span></li>' +
           '<li><span class="k">블로그</span><span class="v"><b>1~8번</b> 발행 끝 · 9·10번 <b>12/01</b> 예약</span></li>' +
-          '<li><span class="k">로맨스</span><span class="v">인생2막 <b>서점·탁구장</b> 2편 예약 · 노출 회복 과제</span></li>' +
+          '<li><span class="k">로맨스</span><span class="v">인생2막 <b>창가 자리·대출 카드</b> 2편 예약(12/3) · 노출 회복 과제</span></li>' +
           '<li><span class="k">학습실</span><span class="v"><b>01권 겨울 살림</b> 전달 · 2권 진행 결정 대기</span></li>' +
           '<li><span class="k">남은 것</span><span class="v">인생2막 <b>전화번호 인증</b> · 스토어 등록</span></li>' +
         '</ul>' +
@@ -1777,6 +1788,8 @@ var DETAIL = {
           '<li><span class="k">12/2 20:00</span><span class="v">「듣기 싫은 말 TOP 5」 <b>예약 완료</b> (0:20)</span></li>' +
           '<li><span class="k">12/3 20:00</span><span class="v">「가족여행 다섯 명, 결제는 제 카드」 <b>예약 완료</b> (0:57)</span></li>' +
           '<li><span class="k">12/4 08:00</span><span class="v">「단톡방 인사 351번, 답장 12번」 <b>예약 완료</b> (0:54)</span></li>' +
+          '<li><span class="k">12/4 20:00</span><span class="v">「7회선, 전부 제 명의」 <b>예약 완료</b> (0:58 · 루루 대본)</span></li>' +
+          '<li><span class="k">12/5 08:00</span><span class="v">「조카 하원 214번」 <b>예약 완료</b> (0:55 · 루루 대본)</span></li>' +
         '</ul>' +
         '<a class="s-link" href="https://www.youtube.com/@replay_judy" target="_blank" rel="noopener">채널 열기 ↗</a>' +
       '</div>' +
@@ -1792,6 +1805,8 @@ var DETAIL = {
         '<ul class="s-list">' +
           '<li><span class="k">12/1 20:00</span><span class="v">「화요일 네 시의 서점」 <b>예약 완료</b> (0:52 · 루루 대본)</span></li>' +
           '<li><span class="k">12/2 08:00</span><span class="v">「탁구공은 늘 제 쪽으로」 <b>예약 완료</b> (0:51)</span></li>' +
+          '<li><span class="k">12/3 08:00</span><span class="v">「40년 만의 창가 자리」 <b>예약 완료</b> (0:55 · 루루 대본)</span></li>' +
+          '<li><span class="k">12/3 20:00</span><span class="v">「45년 만의 대출 카드」 <b>예약 완료</b> (0:58 · 루루 대본)</span></li>' +
           '<li><span class="k">주의</span><span class="v">최근 신작 조회 <b>0~9</b> · 쇼츠 피드 노출 회복 필요</span></li>' +
         '</ul>' +
         '<a class="s-link" href="https://youtube.com/shorts/oOSl-09hI-o" target="_blank" rel="noopener">서점 편 열기 ↗</a>' +
