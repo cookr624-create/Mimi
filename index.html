@@ -297,6 +297,7 @@
   }
   .t-busy{background:#FBE7E1;color:#B3563C;border-color:#F3D5CC}
   .t-ok{background:#EDF4EC;color:#3F6B49;border-color:#DCEBDA}
+  .t-warn{background:#FCF1D6;color:#94690F;border-color:#F3E1B8}
   .t-easy{background:#F5F0E4;color:#7E6B4E;border-color:#EBE3D3}
   .t-boss{background:#FCF1D6;color:#94690F;border-color:#F3E1B8}
   .dc-metric{
@@ -1067,13 +1068,13 @@ function loungeScene(x, y, w, h){
 /* ── 방(구획) 정보 ───────────────────────── */
 var ROOMS = [
   { key:'meet',    x:19,  y:19,  w:76,  h:442, icon:'🏛️', name:'대회의실',   fill:'#FBF1DE', op:.7,
-    who:'<b><span class="led"></span>부서 진행</b><i>18:05 기준</i>' },
+    who:'<b><span class="led"></span>부서 진행</b><i>07:20 기준</i>' },
   { key:'chief',   x:100, y:19,  w:241, h:118, icon:'🎯', name:'지휘실',     whoCls:'left',
     who:'<b>수니 대장님</b><i>지시서 확인 중</i>' },
   { key:'youtube', x:100, y:142, w:118, h:112, icon:'🎬', name:'유툽 담당',   
-    who:'<b><span class="led"></span>콩떡(ㅋ)</b><i>예약 완료 · 6,123뷰</i>' },
+    who:'<b><span class="led"></span>콩떡(ㅋ)</b><i>48시간 795 · 도달 경보</i>' },
   { key:'romance', x:223, y:142, w:118, h:112, icon:'🌸', name:'로맨스 담당', 
-    who:'<b><span class="led"></span>토리</b><i>인증 대기 · 11편 공개</i>' },
+    who:'<b><span class="led"></span>토리</b><i>48시간 17뷰 · 도달 실종</i>' },
   { key:'blog',    x:100, y:259, w:118, h:112, icon:'📝', name:'블로그 담당', 
     who:'<b><span class="led"></span>루루</b><i>인계 완료 · 8번 글</i>' },
   { key:'store',   x:223, y:259, w:118, h:112, icon:'🛒', name:'스토어 담당', 
@@ -1113,18 +1114,18 @@ function planSVG(){
 }
 
 /* ── 진행 카드 · 피클 대화 데이터 ─────────── */
-var BOARD_AT = '10:35';
+var BOARD_AT = '07:20';
 
 var DEPTS = [
   {
     key:'youtube', tone:'rose', ico:'🎬', name:'콩떡', chan:'결혼의 참맛',
-    tag:'7편 예약 완료', tagCls:'t-ok',
-    metric:'구독 37명(보합) · 28일 1.5만 조회 · 48시간 2,958',
+    tag:'도달 경보', tagCls:'t-warn',
+    metric:'구독 37명(보합) · 28일 1.5만 조회 · 48시간 795',
     rows:[
-      { k:'12/2 08:00', v:'<b>제사 12년</b> 공개 완료 · <b>79뷰</b> (좋아요 1)' },
-      { k:'12/2 20:00', v:'<b>듣기 싫은 말 TOP 5</b> 공개 완료 · <b>100뷰</b> · 평균 조회율 65.1%' },
-      { k:'12/3 08:00', v:'<b>신혼집 도어락</b> 공개 완료 (루루 대본)' },
-      { k:'12/3 20:00', v:'<b>시댁 수리비 480만 원</b> 예약 완료 (루루 제작) · 오늘 저녁으로 앞당김' },
+      { k:'12/2 08:00', v:'<b>제사 12년</b> 롱테일 <b>146뷰</b> · 좋아요 3' },
+      { k:'12/2 20:00', v:'<b>듣기 싫은 말 TOP 5</b> 롱테일 <b>166뷰</b> · 좋아요 0' },
+      { k:'12/3 08:00', v:'<b>신혼집 도어락</b> 공개 · <b>6뷰</b> (채널 최저)' },
+      { k:'12/3 20:00', v:'<b>시댁 수리비 480만 원</b> 공개 · <b>146뷰</b> · 조회율 62.9%' },
       { k:'12/4 08:00', v:'<b>"며느리가 뭘 했냐"던 시어머니, 지배인이 마이크를</b> 예약 완료' },
       { k:'12/4 20:00', v:'<b>매달 100만 원, 시누이 전세 보증금</b> 예약 완료' },
       { k:'12/5 08:00', v:'<b>가족여행 5명, 결제는 제 카드</b> 예약 완료' },
@@ -1135,14 +1136,14 @@ var DEPTS = [
   },
   {
     key:'romance', tone:'rose', ico:'🌸', name:'토리', chan:'인생2막로맨스',
-    tag:'5편 예약 완료', tagCls:'t-ok',
-    metric:'구독 10명 · 48시간 23뷰 · 12/5까지 5편 예약',
+    tag:'도달 실종', tagCls:'t-warn',
+    metric:'구독 10명 · 48시간 17뷰 · 12/5까지 3편 예약',
     rows:[
       { k:'12/1 20:00', v:'<b>화요일 네 시의 서점</b> 공개 완료 · <b>2뷰</b>' },
-      { k:'12/2 08:00', v:'<b>탁구공은 늘 제 쪽으로</b> 공개 완료 · <b>1뷰</b>' },
+      { k:'12/2 08:00', v:'<b>탁구공은 늘 제 쪽으로</b> 공개 완료 · <b>2뷰</b>' },
       { k:'12/2 20:00', v:'<b>비 오는 날 정류장</b> 공개 완료 · <b>1뷰</b>' },
-      { k:'12/3 08:00', v:'<b>40년 만의 창가 자리</b> 예약 (루루 대본)' },
-      { k:'12/3 20:00', v:'<b>45년 만의 대출 카드</b> 예약 (루루 대본)' },
+      { k:'12/3 08:00', v:'<b>40년 만에 다시 탄 경춘선</b> 공개 완료 · <b>0뷰</b>' },
+      { k:'12/3 20:00', v:'<b>45년 만에 다시 간 도서관</b> 공개 완료 · <b>1뷰</b>' },
       { k:'12/4 08:00', v:'<b>사천원 국밥에 반한 회장님</b> 예약 (루루 제작)' },
       { k:'12/4 20:00', v:'<b>손절해야 할 사람 3부류</b> 예약 완료' },
       { k:'12/5 08:00', v:'<b>30년 단골이 건물주였습니다</b> 예약 완료' }
@@ -1331,14 +1332,14 @@ var ITEMS = [
   { ch:'marriage', st:'published', t:'TOP 5 쇼츠 · 남편 시댁 편들기', m:'11/30 20:00 공개 (155뷰)', d:'2026-11-30 20:00' },
   { ch:'marriage', st:'published', t:'[실화 바탕] 결혼식 혼자 입장', m:'12/01 08:00 공개', d:'2026-12-01 08:00' },
   { ch:'marriage', st:'published', t:'김장 40포기 시킨 시어머니', m:'12/01 20:00 공개 (1,323뷰)', d:'2026-12-01 20:00' },
-  { ch:'marriage', st:'published', t:'제사 12년, 처음으로 안 갔습니다', m:'12/02 08:00 공개 (79뷰)', d:'2026-12-02 08:00' },
-  { ch:'marriage', st:'published', t:'시댁에서 듣기 싫은 말 TOP 5', m:'12/02 20:00 공개 (100뷰)', d:'2026-12-02 20:00' },
-  { ch:'marriage', st:'published', t:'신혼집 도어락, 비밀번호를 바꾼 날 (루루 대본)', m:'12/03 08:00 공개', d:'2026-12-03 08:00' },
+  { ch:'marriage', st:'published', t:'제사 12년, 처음으로 안 갔습니다', m:'12/02 08:00 공개 (146뷰)', d:'2026-12-02 08:00' },
+  { ch:'marriage', st:'published', t:'시댁에서 듣기 싫은 말 TOP 5', m:'12/02 20:00 공개 (166뷰)', d:'2026-12-02 20:00' },
+  { ch:'marriage', st:'published', t:'신혼집 도어락, 비밀번호를 바꾼 날 (루루 대본)', m:'12/03 08:00 공개 (6뷰 · 채널 최저)', d:'2026-12-03 08:00' },
   { ch:'marriage', st:'approved', t:'시댁 가족여행 다섯 명, 결제는 제 카드였습니다', m:'12/05 08:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-05 08:00' },
   { ch:'marriage', st:'approved', t:'시댁 단톡방 아침 인사 351번, 답장은 12번이었습니다', m:'12/05 20:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-05 20:00' },
   { ch:'marriage', st:'approved', t:'7회선, 전부 제 명의 (루루 대본)', m:'12/06 08:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-06 08:00' },
   { ch:'marriage', st:'approved', t:'조카 하원 214번 (루루 대본)', m:'12/06 20:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-06 20:00' },
-  { ch:'marriage', st:'approved', t:'시댁 수리비 480만 원, 등기부 명의는 시누이 (루루 제작)', m:'12/03 20:00 예약 발행 · 유튜브 예약됨 확인 (앞당김)', d:'2026-12-03 20:00' },
+  { ch:'marriage', st:'published', t:'시댁 수리비 480만 원, 등기부 명의는 시누이 (루루 제작)', m:'12/03 20:00 공개 (146뷰 · 조회율 62.9%)', d:'2026-12-03 20:00' },
   { ch:'marriage', st:'approved', t:'"며느리가 뭘 했냐"던 시어머니, 호텔 연회장 지배인', m:'12/04 08:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-04 08:00' },
   { ch:'marriage', st:'approved', t:'매달 100만 원, 5년 — 시누이 전세 보증금', m:'12/04 20:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-04 20:00' },
 
@@ -1349,10 +1350,10 @@ var ITEMS = [
   { ch:'romance', st:'published', t:'기존 쇼츠 · 11/28 업로드분', m:'기존 공개편', d:'2026-11-28 19:00' },
   { ch:'romance', st:'published', t:'유사 채널 5곳 워밍업', m:'댓글·좋아요 활동 완료', d:'2026-11-30 09:00' },
   { ch:'romance', st:'published', t:'화요일 네 시의 서점', m:'12/01 20:00 공개 (2뷰)', d:'2026-12-01 20:00' },
-  { ch:'romance', st:'published', t:'탁구공은 늘 제 쪽으로만 왔습니다', m:'12/02 08:00 공개 (1뷰)', d:'2026-12-02 08:00' },
+  { ch:'romance', st:'published', t:'탁구공은 늘 제 쪽으로만 왔습니다', m:'12/02 08:00 공개 (2뷰)', d:'2026-12-02 08:00' },
   { ch:'romance', st:'published', t:'비 오는 날의 정류장, 우산 하나 (루루 대본)', m:'12/02 20:00 공개 (1뷰)', d:'2026-12-02 20:00' },
-  { ch:'romance', st:'approved', t:'「40년 만의 창가 자리」 경춘선 (루루 대본)', m:'12/03 08:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-03 08:00' },
-  { ch:'romance', st:'approved', t:'「45년 만의 대출 카드」 도서관 (루루 대본)', m:'12/03 20:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-03 20:00' },
+  { ch:'romance', st:'published', t:'「40년 만의 창가 자리」 경춘선 (루루 대본)', m:'12/03 08:00 공개 (0뷰)', d:'2026-12-03 08:00' },
+  { ch:'romance', st:'published', t:'「45년 만의 대출 카드」 도서관 (루루 대본)', m:'12/03 20:00 공개 (1뷰)', d:'2026-12-03 20:00' },
   { ch:'romance', st:'approved', t:'사천원 국밥에 반한 회장님 (루루 제작)', m:'12/04 08:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-04 08:00' },
   { ch:'romance', st:'approved', t:'60 넘어 손절해야 할 사람 3부류', m:'12/04 20:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-04 20:00' },
   { ch:'romance', st:'approved', t:'30년 단골이 제 건물주였습니다 (이발관 월세 42만 원)', m:'12/05 08:00 예약 발행 · 유튜브 예약됨 확인', d:'2026-12-05 08:00' },
@@ -1494,11 +1495,11 @@ function renderList(){
 
 /* ── 입체 비서실 (3D 아이소메트릭 책상) ─── */
 var TEAM = [
-  { room:'youtube', name:'콩떡', role:'총괄 · 결혼의 참맛', tone:'b-blue', badge:'7편 예약 완료',
-    line:'구독 37명 · 28일 1.5만 조회. 12/2 제사 79뷰·TOP5 100뷰로 아쉬웠어요 🥲',
+  { room:'youtube', name:'콩떡', role:'총괄 · 결혼의 참맛', tone:'b-blue', badge:'도달 경보',
+    line:'구독 37명 계속 보합 · 48시간 795뷰. 12/3 도어락이 6뷰, 수리비 480이 146뷰로 끊겼어요 🥲',
     p:{ shirt:['#FFD166','#F0A32E'], hair:['#6B4423','#3F2612'], acc:'crown' } },
-  { room:'romance', name:'토리', role:'인생2막로맨스', tone:'b-yellow', badge:'5편 예약 완료',
-    line:'구독 10명 그대로, 48시간 23뷰. 쇼츠 피드 노출 0%가 계속 발목이에요',
+  { room:'romance', name:'토리', role:'인생2막로맨스', tone:'b-yellow', badge:'도달 실종',
+    line:'구독 10명 그대로, 48시간 17뷰. 12/3 경춘선 0뷰·도서관 1뷰예요',
     p:{ shirt:['#FFB3D1','#E86BA8'], hair:['#5B3A55','#3A2136'], long:true } },
   { room:'blog', name:'루루', role:'요양 백과', tone:'b-blue', badge:'완료',
     line:'8번 글까지 발행 끝 · 9·10번 글 12/01 예약도 잡아 뒀어요',
@@ -1737,23 +1738,21 @@ var DETAIL = {
       '<div class="s-card">' +
         '<div class="s-head"><span class="s-emoji">🏛️</span><div><b>부서별 진행</b><small>마지막 정리 ' + BOARD_AT + '</small></div></div>' +
         '<ul class="s-list">' +
-          '<li><span class="k">🎬 콩떡</span><span class="v">결혼의 참맛 · 구독 <b>37명</b> · 28일 <b>1.5만</b> 조회 · 12/2 제사 <b>79뷰</b>·TOP5 <b>100뷰</b></span></li>' +
-          '<li><span class="k">🌸 토리</span><span class="v">인생2막 · 구독 <b>10명</b> · 48시간 <b>23뷰</b> · 12/2 신작 각 <b>1뷰</b>(노출 0%)</span></li>' +
+          '<li><span class="k">🎬 콩떡</span><span class="v">결혼의 참맛 · 구독 <b>37명</b> · 28일 <b>1.5만</b> 조회 · 12/3 <b>6·146뷰</b>(이틀 연속 급감)</span></li>' +
+          '<li><span class="k">🌸 토리</span><span class="v">인생2막 · 구독 <b>10명</b> · 48시간 <b>17뷰</b> · 12/3 <b>0·1뷰</b></span></li>' +
           '<li><span class="k">📝 루루</span><span class="v">요양백과 · <b>1~8번 글</b> 발행 완료 · 9·10번 12/01 예약 · 쇼츠 4편 교차검증 <b>통과</b></span></li>' +
           '<li><span class="k">📚 장원혁</span><span class="v">학습실 · <b>01권 겨울 살림</b> 전달 · 인지학습지 <b>15장</b>·색칠공부 <b>15장</b> PDF 완성</span></li>' +
         '</ul>' +
       '</div>' +
       '<div class="s-card">' +
-        '<div class="s-head"><span class="s-emoji">📢</span><div><b>오늘 일정</b><small>2026. 12. 3 (목)</small></div></div>' +
+        '<div class="s-head"><span class="s-emoji">📢</span><div><b>오늘 일정</b><small>2026. 12. 4 (금)</small></div></div>' +
         '<ul class="s-list">' +
-          '<li><span class="k">07:18</span><span class="v">전날 성과 실측 완료 ✓ 참맛 구독 <b>37명</b>·48시간 <b>2,958</b> · 인생2막 <b>10명</b>·<b>23</b></span></li>' +
-          '<li><span class="k">08:00</span><span class="v">참맛 <b>신혼집 도어락</b> · 인생2막 <b>경춘선</b> 공개</span></li>' +
-          '<li><span class="k">10:30</span><span class="v">참맛 예약 순서 변경 ✓ <b>수리비 480</b> 오늘 20:00로 앞당김</span></li>' +
-          '<li><span class="k">20:00</span><span class="v">참맛 <b>시댁 수리비 480만 원</b> · 인생2막 <b>도서관</b> 공개</span></li>' +
-          '<li><span class="k">12/4</span><span class="v">08:00 <b>지배인</b> · 20:00 <b>시누이 전세금</b> · 인생2막 <b>사천원 국밥·손절 3부류</b></span></li>' +
+          '<li><span class="k">07:20</span><span class="v">성과 실측 ✓ 참맛 <b>37명</b>·48시간 <b>795</b>(전일 2,958) · 인생2막 <b>10명</b>·<b>17</b></span></li>' +
+          '<li><span class="k">08:00</span><span class="v">참맛 <b>지배인</b> · 인생2막 <b>사천원 국밥</b> 공개 예정</span></li>' +
+          '<li><span class="k">20:00</span><span class="v">참맛 <b>시누이 전세금</b> · 인생2막 <b>손절 3부류</b> 공개 예정</span></li>' +
           '<li><span class="k">12/5</span><span class="v">08:00 <b>가족여행 5명</b> · 20:00 <b>단톡방 351번</b> · 인생2막 <b>이발관 42만 원</b></span></li>' +
           '<li><span class="k">12/6</span><span class="v">08:00 <b>7회선</b> · 20:00 <b>조카 하원</b> 공개</span></li>' +
-          '<li><span class="k">빈슬롯</span><span class="v">참맛 <b>12/7 08:00·20:00</b> · 인생2막 <b>12/5 20:00 이후</b> 전부 빔</span></li>' +
+          '<li><span class="k">빈슬롯</span><span class="v">참맛 <b>12/7·12/8 08:00</b> · 인생2막 <b>12/5 20:00 이후</b> 전부 빔</span></li>' +
         '</ul>' +
       '</div>' +
       '<p class="s-note">🌿 대화 원문은 아래 대화방 버튼에서 이어서 볼 수 있어요.</p>' +
@@ -1767,11 +1766,11 @@ var DETAIL = {
     return { sub:'수니님 · 오늘의 지휘 상황판',
       html:
       '<div class="s-card">' +
-        '<div class="s-head"><span class="s-emoji">🗒️</span><div><b>오늘의 지휘 기록</b><small>2026. 12. 3 (목)</small></div></div>' +
+        '<div class="s-head"><span class="s-emoji">🗒️</span><div><b>오늘의 지휘 기록</b><small>2026. 12. 4 (금)</small></div></div>' +
         '<ul class="s-list">' +
-          '<li><span class="k">유튜브</span><span class="v">참맛 구독 <b>37명</b>(보합) · 28일 <b>1.5만</b> 조회 · 12/2 2편 <b>79·100뷰</b></span></li>' +
+          '<li><span class="k">유튜브</span><span class="v">참맛 구독 <b>37명</b>(보합) · 28일 <b>1.5만</b> 조회 · 12/3 <b>6·146뷰</b> · 48시간 <b>795</b></span></li>' +
           '<li><span class="k">블로그</span><span class="v"><b>1~8번</b> 발행 끝 · 9·10번 <b>12/01</b> 예약</span></li>' +
-          '<li><span class="k">로맨스</span><span class="v">인생2막 <b>10명</b> 그대로 · 48시간 <b>23뷰</b> · 신작 <b>1뷰</b> 계속</span></li>' +
+          '<li><span class="k">로맨스</span><span class="v">인생2막 <b>10명</b> 그대로 · 48시간 <b>17뷰</b> · 12/3 <b>0·1뷰</b></span></li>' +
           '<li><span class="k">학습실</span><span class="v"><b>01권 겨울 살림</b> 전달 · 2권 진행 결정 대기</span></li>' +
           '<li><span class="k">남은 것</span><span class="v">인생2막 <b>전화번호 인증</b> · 스토어 등록</span></li>' +
         '</ul>' +
@@ -1793,10 +1792,11 @@ var DETAIL = {
       '<div class="s-card">' +
         '<div class="s-head"><span class="s-emoji">🎬</span><div><b>결혼의 참맛</b><small>@replay_judy · 고부갈등·시댁 썰</small></div></div>' +
         '<ul class="s-list">' +
-          '<li><span class="k">성과</span><span class="v">구독 <b>37명</b>(보합) · 28일 <b>1.5만</b> 조회 · 시청 <b>67.2h</b> · 48시간 <b>2,958</b></span></li>' +
-          '<li><span class="k">12/2 08:00</span><span class="v">「제사 12년」 공개 완료 · <b>79뷰</b> · 좋아요 1</span></li>' +
-          '<li><span class="k">12/2 20:00</span><span class="v">「듣기 싫은 말 TOP 5」 공개 완료 · <b>100뷰</b> · 조회율 65.1%</span></li>' +
-          '<li><span class="k">12/3 20:00</span><span class="v">「시댁 수리비 480만 원」 <b>예약 완료</b> (0:33 · 루루 제작 · 오늘로 앞당김)</span></li>' +
+          '<li><span class="k">성과</span><span class="v">구독 <b>37명</b>(보합) · 28일 <b>1.5만</b> 조회 · 시청 <b>69.2h</b> · 48시간 <b>795</b></span></li>' +
+          '<li><span class="k">12/2 08:00</span><span class="v">「제사 12년」 롱테일 <b>146뷰</b> · 좋아요 3 · 참여도 53.3%</span></li>' +
+          '<li><span class="k">12/2 20:00</span><span class="v">「듣기 싫은 말 TOP 5」 롱테일 <b>166뷰</b> · 좋아요 0</span></li>' +
+          '<li><span class="k">12/3 08:00</span><span class="v">「신혼집 도어락」 공개 · <b>6뷰</b> · 좋아요 0 (채널 최저)</span></li>' +
+          '<li><span class="k">12/3 20:00</span><span class="v">「시댁 수리비 480만 원」 공개 · <b>146뷰</b> · 조회율 62.9%</span></li>' +
           '<li><span class="k">12/4 08:00</span><span class="v">「며느리가 뭘 했냐, 지배인이 마이크를」 <b>예약 완료</b> (0:54)</span></li>' +
           '<li><span class="k">12/4 20:00</span><span class="v">「매달 100만 원, 시누이 전세 보증금」 <b>예약 완료</b> (0:47)</span></li>' +
           '<li><span class="k">12/5 08:00</span><span class="v">「가족여행 다섯 명, 결제는 제 카드」 <b>예약 완료</b> (0:57)</span></li>' +
@@ -1806,7 +1806,7 @@ var DETAIL = {
         '</ul>' +
         '<a class="s-link" href="https://www.youtube.com/@replay_judy" target="_blank" rel="noopener">채널 열기 ↗</a>' +
       '</div>' +
-      '<p class="s-note">🔔 12/2 2편이 79·100뷰로 급락 — 30~60초 실화·숫자 반전형(김장 1,323·실화 바탕 1,323)이 채널 주력. 같은 날 2편 동시 노출은 피하는 것이 좋을 수 있음.</p>' +
+      '<p class="s-note">🔔 12/2(79·100뷰)에 이어 12/3(6·146뷰)도 도달이 끊겼어요. 48시간 인기 1~3위가 김장 267·TOP5 168·제사 147로 전부 지난 편 — 소재보다 채널 단위 노출 문제로 보입니다. 12/4 두 편으로 재확인 필요.</p>' +
       '<div class="s-actions"><button class="primary" data-goto="tasks">📋 작업실 열기</button></div>'
     };
   },
@@ -1816,15 +1816,17 @@ var DETAIL = {
       '<div class="s-card">' +
         '<div class="s-head"><span class="s-emoji">💞</span><div><b>인생2막로맨스</b><small>@인생2막로맨스 · 6070 황혼 로맨스</small></div></div>' +
         '<ul class="s-list">' +
-          '<li><span class="k">성과</span><span class="v">구독 <b>10명</b>(보합) · 28일 <b>1.7천</b> 조회 · 48시간 <b>23뷰</b></span></li>' +
+          '<li><span class="k">성과</span><span class="v">구독 <b>10명</b>(보합) · 28일 <b>1.7천</b> 조회 · 48시간 <b>17뷰</b> · 유효 812</span></li>' +
           '<li><span class="k">12/1 20:00</span><span class="v">「화요일 네 시의 서점」 공개 완료 · <b>2뷰</b></span></li>' +
-          '<li><span class="k">12/2 08:00</span><span class="v">「탁구공은 늘 제 쪽으로」 공개 완료 · <b>1뷰</b></span></li>' +
-          '<li><span class="k">12/2 20:00</span><span class="v">「비 오는 날의 정류장」 공개 완료 · <b>1뷰</b> (조회율 0%)</span></li>' +
+          '<li><span class="k">12/2 08:00</span><span class="v">「탁구공은 늘 제 쪽으로」 공개 완료 · <b>2뷰</b></span></li>' +
+          '<li><span class="k">12/2 20:00</span><span class="v">「비 오는 날의 정류장」 공개 완료 · <b>1뷰</b></span></li>' +
+          '<li><span class="k">12/3 08:00</span><span class="v">「40년 만에 다시 탄 경춘선」 공개 완료 · <b>0뷰</b></span></li>' +
+          '<li><span class="k">12/3 20:00</span><span class="v">「45년 만에 다시 간 도서관」 공개 완료 · <b>1뷰</b></span></li>' +
         '</ul>' +
         '<a class="s-link" href="https://youtube.com/shorts/oOSl-09hI-o" target="_blank" rel="noopener">서점 편 열기 ↗</a>' +
         '<a class="s-link" href="https://www.youtube.com/channel/UCUJ5KfwCoUDdnzxxonBXhZQ" target="_blank" rel="noopener" style="margin-left:6px">채널 열기 ↗</a>' +
       '</div>' +
-      '<p class="s-note">🌸 수위 없는 첫사랑·재회물만 · 마트·공원·병원 로비 같은 일상 공간 단편이 잘 붙어요.</p>' +
+      '<p class="s-note">🌸 28일 Shorts 유입은 <b>피드 95.4%</b>예요. 12/3에 적은 &lsquo;피드 0%&rsquo;는 채널 개요 카드(전체 콘텐츠 기준)를 읽은 오독이라 정정했어요. 그래도 신작이 0~1뷰로 안 퍼지는 상태 — 12/4 국밥·손절이 시험대입니다.</p>' +
       '<div class="s-actions"><button class="primary" data-goto="tasks">📋 작업실 열기</button></div>'
     };
   },
