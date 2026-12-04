@@ -1114,7 +1114,7 @@ function planSVG(){
 }
 
 /* ── 진행 카드 · 피클 대화 데이터 ─────────── */
-var BOARD_AT = '07:57';
+var BOARD_AT = '21:34';
 
 var DEPTS = [
   {
@@ -1129,7 +1129,7 @@ var DEPTS = [
       { k:'12/4 08:00', v:'<b>"며느리가 뭘 했냐"던 시어머니, 지배인이 마이크를</b> 공개 (0:54)' },
       { k:'12/4 20:00', v:'<b>시누이 전세 보증금 0:47</b> · 40초 초과로 <b>삭제</b>' },
       { k:'12/4 20:47', v:'<b>제사 상차림·비용 독박 1편</b> 공개 (0:30 · 바로 공개)' },
-      { k:'12/5 20:00', v:'<b>가족여행 5명 0:57</b> · <b>삭제</b> → 빈 슬롯' },
+      { k:'12/5 20:00', v:'<b>2편 30년 장롱</b> <b>예약 완료</b> · 0:24 (가족여행 0:57은 삭제)' },
       { k:'12/6 20:00', v:'<b>단톡방 351번 0:54</b> · <b>삭제</b> → 빈 슬롯' },
       { k:'12/7 20:00', v:'<b>축의금 1편 0:48</b> · <b>삭제</b> (원본 mp4 있음)' },
       { k:'12/8 20:00', v:'<b>정산서 2편 0:49</b> · <b>삭제</b> (원본 mp4 있음)' },
@@ -1345,6 +1345,7 @@ var ITEMS = [
   { ch:'marriage', st:'published', t:'시댁 수리비 480만 원, 등기부 명의는 시누이 (루루 제작)', m:'12/03 20:00 공개 (146뷰 · 조회율 62.9%)', d:'2026-12-03 20:00' },
   { ch:'marriage', st:'published', t:'"며느리가 뭘 했냐"던 시어머니, 호텔 연회장 지배인', m:'12/04 08:00 공개 (0:54 · 공개분은 유지)', d:'2026-12-04 08:00' },
   { ch:'marriage', st:'published', t:'제사 상차림·비용 독박 1편 (루루 제작)', m:'12/04 20:47 바로 공개 (0:30 · AI 라벨)', d:'2026-12-04 20:47' },
+  { ch:'marriage', st:'approved', t:'2편 · 30년 장롱, 중고 시세 12만 원', m:'12/05 20:00 예약 발행 · 유튜브 예약됨 확인 (0:24)', d:'2026-12-05 20:00' },
   { ch:'marriage', st:'pending', t:'매달 100만 원, 5년 — 시누이 전세 보증금', m:'40초 초과(0:47)로 유튜브 삭제 · 재제작 필요', d:'2026-12-04 20:00' },
 
   /* 인생2막로맨스 */
@@ -1756,7 +1757,8 @@ var DETAIL = {
           '<li><span class="k">08:05</span><span class="v">참맛 예약 <b>7편 전부 40초 초과</b>(0:47~0:59) → <b>영구 삭제</b> ✓ 예약 <b>0편</b></span></li>' +
           '<li><span class="k">08:00</span><span class="v">참맛 <b>지배인</b>(0:54) · 인생2막 <b>사천원 국밥</b> 공개</span></li>' +
           '<li><span class="k">20:00</span><span class="v">참맛 <b>빔</b>(시누이 편 삭제) · 인생2막 <b>손절 3부류</b> 공개 예정</span></li>' +
-          '<li><span class="k">12/5~10</span><span class="v">참맛 <b>20:00 전부 빔</b> — 40초 이내 새 편 필요 · 인생2막 <b>12/5 08:00 이발관</b></span></li>' +
+          '<li><span class="k">21:34</span><span class="v">참맛 <b>2편 30년 장롱</b> <b>12/5 20:00 예약</b> ✓ (0:24 · 저작권 이상 없음)</span></li>' +
+          '<li><span class="k">12/6~10</span><span class="v">참맛 <b>20:00 다섯 칸 빔</b> — 40초 이내 새 편 필요 · 인생2막 <b>12/5 08:00 이발관</b></span></li>' +
           '<li><span class="k">다음</span><span class="v">새 기준 <b>40초 이내</b>(신규 제작 35초 이내) · 축의금 2부작 원본 mp4 보관 중</span></li>' +
         '</ul>' +
       '</div>' +
@@ -1774,7 +1776,7 @@ var DETAIL = {
         '<div class="s-head"><span class="s-emoji">🗒️</span><div><b>오늘의 지휘 기록</b><small>2026. 12. 4 (금)</small></div></div>' +
         '<ul class="s-list">' +
           '<li><span class="k">유튜브</span><span class="v">참맛 구독 <b>37명</b>(보합) · 28일 <b>1.5만</b> 조회 · 12/3 <b>6·146뷰</b> · 48시간 <b>795</b></span></li>' +
-          '<li><span class="k">예약</span><span class="v">참맛 예약 <b>7편 삭제</b>(40초 초과) → <b>0편</b> · 12/4 20:00부터 빈 슬롯</span></li>' +
+          '<li><span class="k">예약</span><span class="v">참맛 2편 <b>12/5 20:00 예약</b> ✓ · 12/6 20:00부터 빈 칸</span></li>' +
           '<li><span class="k">블로그</span><span class="v"><b>1~8번</b> 발행 끝 · 9·10번 <b>12/01</b> 예약</span></li>' +
           '<li><span class="k">로맨스</span><span class="v">인생2막 <b>10명</b> 그대로 · 48시간 <b>17뷰</b> · 12/3 <b>0·1뷰</b></span></li>' +
           '<li><span class="k">학습실</span><span class="v"><b>01권 겨울 살림</b> 전달 · 2권 진행 결정 대기</span></li>' +
@@ -1805,7 +1807,7 @@ var DETAIL = {
           '<li><span class="k">12/3 20:00</span><span class="v">「시댁 수리비 480만 원」 공개 · <b>146뷰</b> · 조회율 62.9%</span></li>' +
           '<li><span class="k">12/4 08:00</span><span class="v">「며느리가 뭘 했냐, 지배인이 마이크를」 <b>공개</b> (0:54)</span></li>' +
           '<li><span class="k">12/4 20:00</span><span class="v">「매달 100만 원, 시누이 전세 보증금」 <b>삭제</b> (0:47 · 40초 초과)</span></li>' +
-          '<li><span class="k">12/5 20:00</span><span class="v">「가족여행 다섯 명」 <b>삭제</b> (0:57)</span></li>' +
+          '<li><span class="k">12/5 20:00</span><span class="v">「2편 30년 장롱」 <b>예약 완료</b> (0:24 · 200만 → 중고 12만)</span></li>' +
           '<li><span class="k">12/6 20:00</span><span class="v">「단톡방 인사 351번」 <b>삭제</b> (0:54)</span></li>' +
           '<li><span class="k">12/7 20:00</span><span class="v">「축의금 6천, 봉투 하나 (1편)」 <b>삭제</b> (0:48 · 원본 mp4 있음)</span></li>' +
           '<li><span class="k">12/8 20:00</span><span class="v">「1,850과 2,400 (2편)」 <b>삭제</b> (0:49 · 원본 mp4 있음)</span></li>' +
@@ -1814,7 +1816,7 @@ var DETAIL = {
         '</ul>' +
         '<a class="s-link" href="https://www.youtube.com/@replay_judy" target="_blank" rel="noopener">채널 열기 ↗</a>' +
       '</div>' +
-      '<p class="s-note">🔔 12/4 08:05 예약 7편이 전부 40초를 넘어(0:47~0:59) 영구 삭제했어요. 공개된 영상은 그대로 두었고, 이제 결혼의 참맛 예약은 0편입니다. 오늘 20:00부터 12/10 20:00까지 7칸을 40초 이내 새 편으로 채워야 해요.</p>' +
+      '<p class="s-note">🔔 12/4 08:05 예약 7편이 전부 40초를 넘어(0:47~0:59) 영구 삭제했어요. 20:47에 「제사 상차림」 0:30을 바로 공개했고, 21:34에 2편(30년 장롱, 0:24)을 <b>12/5 20:00</b>으로 예약했어요. 남은 칸은 12/6~12/10 20:00 다섯 칸입니다.</p>' +
       '<div class="s-actions"><button class="primary" data-goto="tasks">📋 작업실 열기</button></div>'
     };
   },
